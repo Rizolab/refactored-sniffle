@@ -1,43 +1,611 @@
-// 1. Convierte cualquier formato de área ("45,90", "45.90 m²", 45.9) a número válido
-function parseAreaM2(valor) {
-  if (typeof valor === 'number') return isNaN(valor) ? 0 : valor;
-  if (!valor) return 0;
-  const limpio = String(valor)
-    .replace(/m2|m²/gi, '')
-    .replace(/\s+/g, '')
-    .replace(',', '.');
-  const num = parseFloat(limpio);
-  return isNaN(num) ? 0 : num;
-}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa Interactivo Sótano — La Estación Centro Comercial</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --border: #dfe4ec;
+      --text: #182230;
+      --muted: #5b6777;
+      --primary: #0f62fe;
+      --ocupado-fill: #e2e8f0;
+      --ocupado-stroke: #64748b;
+      --disponible-fill: #dcfce7;
+      --disponible-stroke: #16a34a;
+      --activo-fill: #dbeafe;
+      --activo-stroke: #1d4ed8;
+    }
 
-// 2. Busca todos los locales del Sótano que tienen exactamente la misma marca (si está ocupado)
-function obtenerGrupoMarca(localActual, todosLosLocalesSotano) {
-  const marcaNormalizada = (localActual.marca || '').trim().toUpperCase();
-  const esDisponible = !marcaNormalizada || 
-    marcaNormalizada.includes('DISPONIBLE') || 
-    (localActual.estado || '').toLowerCase().includes('disponible');
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
 
-  if (esDisponible) {
-    return {
-      unidades: [localActual],
-      cantidad: 1,
-      areaIndividual: parseAreaM2(localActual.area),
-      areaTotal: parseAreaM2(localActual.area),
-      esEnglobado: false
-    };
-  }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
 
-  const hermanas = todosLosLocalesSotano.filter(item => 
-    (item.marca || '').trim().toUpperCase() === marcaNormalizada
-  );
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
-  const areaTotal = hermanas.reduce((acc, item) => acc + parseAreaM2(item.area), 0);
+    .title-block h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
 
-  return {
-    unidades: hermanas,
-    cantidad: hermanas.length,
-    areaIndividual: parseAreaM2(localActual.area),
-    areaTotal: Number(areaTotal.toFixed(2)),
-    esEnglobado: hermanas.length > 1
-  };
-}
+    .title-block p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .controls input,
+    .controls select {
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .btn-sync {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-sync:hover {
+      opacity: 0.92;
+    }
+
+    .status-pill {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      font-weight: 600;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      min-height: 0;
+    }
+
+    .map-area {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 14px;
+      min-height: 0;
+    }
+
+    .legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+      color: var(--muted);
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .svg-wrapper {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .svg-wrapper svg {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+    }
+
+    .unit-shape {
+      cursor: pointer;
+      transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease;
+    }
+
+    .unit-shape.ocupado {
+      fill: var(--ocupado-fill) !important;
+      stroke: var(--ocupado-stroke) !important;
+    }
+
+    .unit-shape.disponible {
+      fill: var(--disponible-fill) !important;
+      stroke: var(--disponible-stroke) !important;
+    }
+
+    .unit-shape.seleccionado {
+      fill: var(--activo-fill) !important;
+      stroke: var(--activo-stroke) !important;
+      stroke-width: 3px !important;
+    }
+
+    .unit-shape.atenuado {
+      opacity: 0.25;
+    }
+
+    aside {
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .kpi {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .kpi small {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .detail-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: #fafbfd;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .badge.ocupado {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .badge.disponible {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .detail-card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .detail-card .code-line {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      gap: 10px;
+    }
+
+    .info-row span:first-child {
+      color: var(--muted);
+    }
+
+    .info-row span:last-child {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .englobado-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #ecfdf5;
+      border: 1px solid #10b981;
+      border-radius: 8px;
+      color: #065f46;
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+
+    .error-banner {
+      display: none;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        height: auto;
+        overflow: auto;
+      }
+      main {
+        grid-template-columns: 1fr;
+      }
+      .svg-wrapper {
+        min-height: 420px;
+      }
+      aside {
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-block">
+      <h1>La Estación Centro Comercial — Plano Sótano</h1>
+      <p>Inventario comercial en vivo · Cuadro Maestro</p>
+    </div>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Buscar marca o local (ej. P-04)..." />
+      <select id="filterEstado">
+        <option value="todos">Todos los estados</option>
+        <option value="ocupado">Solo ocupados</option>
+        <option value="disponible">Solo disponibles</option>
+      </select>
+      <button class="btn-sync" id="btnSync" type="button">Sincronizar</button>
+      <span class="status-pill" id="syncStatus">Cargando...</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="map-area">
+      <div class="legend">
+        <span><i class="dot" style="background:#e2e8f0;border:1px solid #64748b;"></i> Ocupado</span>
+        <span><i class="dot" style="background:#dcfce7;border:1px solid #16a34a;"></i> Disponible</span>
+        <span><i class="dot" style="background:#dbeafe;border:1px solid #1d4ed8;"></i> Seleccionado / Englobado</span>
+      </div>
+      <div class="svg-wrapper" id="svgContainer">
+        <p style="color:#64748b;font-size:0.9rem;">Cargando plano vectorial del Sótano...</p>
+      </div>
+    </section>
+
+    <aside>
+      <div class="error-banner" id="errorBanner"></div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <strong id="kpiTotal">0</strong>
+          <small>Locales Sótano</small>
+        </div>
+        <div class="kpi">
+          <strong id="kpiOcupados">0</strong>
+          <small>Ocupados</small>
+        </div>
+        <div class="kpi">
+          <strong id="kpiDisponibles">0</strong>
+          <small>Disponibles</small>
+        </div>
+      </div>
+
+      <div class="detail-card" id="detailCard">
+        <p style="color:#5b6777;font-size:0.88rem;">
+          Haz clic sobre cualquier local en el plano del Sótano para ver su marca, estado y área total englobada.
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const APPS_SCRIPT_URL =
+      "https://script.google.com/macros/s/AKfycbyGdLBCiIlgE1W0uyFXXUjdlM2UPLw6jtTbjZxzSH_i4Y4KX6DVMBxxGKIkJ_DRNnA-/exec";
+    const SVG_FILE = "sotano_completo.svg";
+
+    let localesSotano = [];
+    let codigoSeleccionado = null;
+
+    function normCode(str) {
+      return String(str || "")
+        .trim()
+        .toUpperCase()
+        .replace(/^LOCAL[\s_-]*/i, "")
+        .replace(/\s+/g, "");
+    }
+
+    function parseAreaM2(valor) {
+      if (typeof valor === "number") return isNaN(valor) ? 0 : valor;
+      if (!valor) return 0;
+      const limpio = String(valor)
+        .replace(/m2|m²/gi, "")
+        .replace(/\s+/g, "")
+        .replace(",", ".");
+      const num = parseFloat(limpio);
+      return isNaN(num) ? 0 : num;
+    }
+
+    function esLocalDisponible(local) {
+      const marca = (local.marca || "").trim().toUpperCase();
+      const estado = (local.estado || "").trim().toLowerCase();
+      return (
+        estado.includes("disponible") ||
+        estado.includes("vacante") ||
+        estado.includes("libre") ||
+        !marca ||
+        marca === "DISPONIBLE" ||
+        marca === "SIN ASIGNAR"
+      );
+    }
+
+    function obtenerGrupoMarca(localActual) {
+      const disponible = esLocalDisponible(localActual);
+      const areaInd = parseAreaM2(localActual.area_m2);
+
+      if (disponible) {
+        return {
+          unidades: [localActual],
+          cantidad: 1,
+          areaIndividual: areaInd,
+          areaTotal: areaInd,
+          esEnglobado: false
+        };
+      }
+
+      const marcaObjetivo = (localActual.marca || "").trim().toUpperCase();
+      const hermanas = localesSotano.filter(
+        u => !esLocalDisponible(u) && (u.marca || "").trim().toUpperCase() === marcaObjetivo
+      );
+
+      const areaTotal = hermanas.reduce((acc, u) => acc + parseAreaM2(u.area_m2), 0);
+
+      return {
+        unidades: hermanas.length ? hermanas : [localActual],
+        cantidad: hermanas.length || 1,
+        areaIndividual: areaInd,
+        areaTotal: Number(areaTotal.toFixed(2)),
+        esEnglobado: hermanas.length > 1
+      };
+    }
+
+    async function cargarSVG() {
+      const container = document.getElementById("svgContainer");
+      const res = await fetch(`${SVG_FILE}?v=${Date.now()}`);
+      if (!res.ok) throw new Error(`No se pudo cargar ${SVG_FILE} (HTTP ${res.status})`);
+      let svgText = await res.text();
+      // Limpia posibles prefijos ns0 si existieran
+      svgText = svgText.replace(/<\/?ns0:/g, m => (m.startsWith("</") ? "</" : "<")).replace(/\sxmlns:ns0="[^"]*"/g, "");
+      container.innerHTML = svgText;
+    }
+
+    async function cargarDatosSheet() {
+      const statusEl = document.getElementById("syncStatus");
+      const errorBanner = document.getElementById("errorBanner");
+      statusEl.textContent = "Sincronizando...";
+      errorBanner.style.display = "none";
+
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?t=${Date.now()}`);
+        if (!res.ok) throw new Error(`Error HTTP ${res.status} en Apps Script`);
+        const data = await res.json();
+
+        if (!data || data.ok === false) {
+          throw new Error((data && data.error) || "Respuesta inválida del Apps Script");
+        }
+
+        const lista = Array.isArray(data.unidades) ? data.unidades : [];
+        localesSotano = lista.filter(item => {
+          const piso = String(item.piso || "Sótano").toLowerCase();
+          return piso.includes("sotano") || piso.includes("sótano");
+        });
+
+        actualizarKPIs();
+        vincularSVG();
+        if (codigoSeleccionado) seleccionarLocal(codigoSeleccionado);
+
+        statusEl.textContent = `Conectado (${localesSotano.length} locales)`;
+      } catch (err) {
+        statusEl.textContent = "Error de conexión";
+        errorBanner.textContent = `No se pudo leer el Google Sheet: ${err.message}`;
+        errorBanner.style.display = "block";
+      }
+    }
+
+    function actualizarKPIs() {
+      const total = localesSotano.length;
+      const disponibles = localesSotano.filter(esLocalDisponible).length;
+      const ocupados = total - disponibles;
+
+      document.getElementById("kpiTotal").textContent = total;
+      document.getElementById("kpiOcupados").textContent = ocupados;
+      document.getElementById("kpiDisponibles").textContent = disponibles;
+    }
+
+    function buscarElementoSVG(svg, codigo) {
+      const target = normCode(codigo);
+      const candidatos = svg.querySelectorAll("[id]");
+      for (const el of candidatos) {
+        const idNorm = normCode(el.id);
+        if (idNorm === target || idNorm.endsWith(`_${target}`) || idNorm.startsWith(`${target}_`)) {
+          return el;
+        }
+      }
+      return null;
+    }
+
+    function vincularSVG() {
+      const svg = document.querySelector("#svgContainer svg");
+      if (!svg) return;
+
+      localesSotano.forEach(local => {
+        const el = buscarElementoSVG(svg, local.codigo);
+        if (!el) return;
+
+        el.classList.add("unit-shape");
+        el.classList.remove("ocupado", "disponible", "seleccionado");
+        el.classList.add(esLocalDisponible(local) ? "disponible" : "ocupado");
+        el.dataset.codigo = local.codigo;
+
+        el.onclick = () => seleccionarLocal(local.codigo);
+      });
+
+      aplicarFiltros();
+    }
+
+    function seleccionarLocal(codigo) {
+      codigoSeleccionado = codigo;
+      const local = localesSotano.find(u => normCode(u.codigo) === normCode(codigo));
+      const svg = document.querySelector("#svgContainer svg");
+
+      if (!local) return;
+
+      const grupo = obtenerGrupoMarca(local);
+      const codigosGrupo = new Set(grupo.unidades.map(u => normCode(u.codigo)));
+
+      if (svg) {
+        svg.querySelectorAll(".unit-shape").forEach(el => {
+          const esParte = codigosGrupo.has(normCode(el.dataset.codigo));
+          el.classList.toggle("seleccionado", esParte);
+        });
+      }
+
+      const disponible = esLocalDisponible(local);
+      const htmlEnglobado = grupo.esEnglobado
+        ? `<div class="englobado-box">
+            <strong>Marca englobada (${grupo.cantidad} locales):</strong> ${grupo.areaTotal.toFixed(2)} m² totales<br>
+            <span>Unidades: ${grupo.unidades.map(u => u.codigo).join(", ")}</span>
+          </div>`
+        : "";
+
+      document.getElementById("detailCard").innerHTML = `
+        <span class="badge ${disponible ? "disponible" : "ocupado"}">
+          ${disponible ? "Disponible" : "Ocupado"}
+        </span>
+        <h2>${disponible ? "Local Disponible" : local.marca}</h2>
+        <div class="code-line">Unidad <strong>${local.codigo}</strong> · ${local.piso || "Sótano"}</div>
+
+        <div class="info-row">
+          <span>Área de esta unidad</span>
+          <span>${grupo.areaIndividual.toFixed(2)} m²</span>
+        </div>
+        <div class="info-row">
+          <span>Categoría</span>
+          <span>${local.categoria || "Comercial"}</span>
+        </div>
+        <div class="info-row">
+          <span>Tarjeta regalo</span>
+          <span>${local.tarjeta_regalo ? "Sí acepta" : "No registra"}</span>
+        </div>
+        <div class="info-row">
+          <span>Contacto</span>
+          <span>${local.contacto || "—"}</span>
+        </div>
+        ${htmlEnglobado}
+      `;
+    }
+
+    function aplicarFiltros() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtroEstado = document.getElementById("filterEstado").value;
+      const svg = document.querySelector("#svgContainer svg");
+      if (!svg) return;
+
+      localesSotano.forEach(local => {
+        const el = buscarElementoSVG(svg, local.codigo);
+        if (!el) return;
+
+        const disponible = esLocalDisponible(local);
+        const cumpleEstado =
+          filtroEstado === "todos" ||
+          (filtroEstado === "disponible" && disponible) ||
+          (filtroEstado === "ocupado" && !disponible);
+
+        const texto = `${local.codigo} ${local.marca} ${local.categoria}`.toLowerCase();
+        const cumpleTexto = !q || texto.includes(q);
+
+        el.classList.toggle("atenuado", !(cumpleEstado && cumpleTexto));
+      });
+    }
+
+    document.getElementById("searchInput").addEventListener("input", aplicarFiltros);
+    document.getElementById("filterEstado").addEventListener("change", aplicarFiltros);
+    document.getElementById("btnSync").addEventListener("click", cargarDatosSheet);
+
+    (async function init() {
+      try {
+        await cargarSVG();
+      } catch (err) {
+        document.getElementById("svgContainer").innerHTML =
+          `<p style="color:#991b1b;font-size:0.9rem;">${err.message}</p>`;
+      }
+      await cargarDatosSheet();
+    })();
+  </script>
+</body>
+</html>
