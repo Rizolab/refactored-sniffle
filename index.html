@@ -102,7 +102,7 @@
     main {
       flex: 1;
       display: grid;
-      grid-template-columns: 1fr 360px;
+      grid-template-columns: 1fr 370px;
       min-height: 0;
     }
 
@@ -255,7 +255,7 @@
       justify-content: space-between;
       padding: 7px 0;
       border-top: 1px solid var(--border);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       gap: 10px;
     }
 
@@ -284,9 +284,10 @@
       background: #fef2f2;
       border: 1px solid #fecaca;
       color: #991b1b;
-      padding: 8px 12px;
+      padding: 10px 12px;
       border-radius: 8px;
       font-size: 0.82rem;
+      line-height: 1.4;
     }
 
     @media (max-width: 900px) {
@@ -365,8 +366,9 @@
   </main>
 
   <script>
-    const APPS_SCRIPT_URL =
-      "https://script.google.com/macros/s/AKfycbys7FLDulJcZ13BLYIpf_I1o8tlps9E_E-1iYAhoeMQvZoIDoS2aIwYTcjveQcjUF5s/exec";
+    const SHEET_ID = "10E_mj191JZtcofWefsktzpER-rvz1_RJd1A9lwh8HRo";
+    const SHEET_INVENTARIO = "1. Inventario Físico";
+    const SHEET_MARCAS = "2. Cuadro Maestro Marcas";
     const SVG_FILE = "sotano_completo.svg";
 
     let localesSotano = [];
@@ -378,6 +380,14 @@
         .toUpperCase()
         .replace(/^LOCAL[\s_-]*/i, "")
         .replace(/\s+/g, "");
+    }
+
+    function normKey(str) {
+      return String(str || "")
+        .trim()
+        .toUpperCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
     }
 
     function parseAreaM2(valor) {
@@ -392,13 +402,14 @@
     }
 
     function esLocalDisponible(local) {
-      const marca = (local.marca || "").trim().toUpperCase();
-      const estado = (local.estado || "").trim().toLowerCase();
+      const marca = normKey(local.marca);
+      const estado = normKey(local.estado);
       return (
-        estado.includes("disponible") ||
-        estado.includes("vacante") ||
-        estado.includes("libre") ||
+        estado.includes("DISPONIBLE") ||
+        estado.includes("VACANTE") ||
+        estado.includes("LIBRE") ||
         !marca ||
+        marca === "LOCAL DISPONIBLE" ||
         marca === "DISPONIBLE" ||
         marca === "SIN ASIGNAR"
       );
@@ -418,9 +429,9 @@
         };
       }
 
-      const marcaObjetivo = (localActual.marca || "").trim().toUpperCase();
+      const marcaObjetivo = normKey(localActual.marca);
       const hermanas = localesSotano.filter(
-        u => !esLocalDisponible(u) && (u.marca || "").trim().toUpperCase() === marcaObjetivo
+        u => !esLocalDisponible(u) && normKey(u.marca) === marcaObjetivo
       );
 
       const areaTotal = hermanas.reduce((acc, u) => acc + parseAreaM2(u.area_m2), 0);
@@ -434,12 +445,59 @@
       };
     }
 
+    async function fetchSheetGviz(sheetName) {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}&t=${Date.now()}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status} al consultar "${sheetName}"`);
+      const text = await res.text();
+      const match = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]+)\);/);
+      if (!match) {
+        throw new Error(`No se pudo leer "${sheetName}". Verifica que la hoja esté compartida como "Cualquier persona con el enlace (Lector)".`);
+      }
+      const gviz = JSON.parse(match[1]);
+      if (gviz.status === "error") {
+        throw new Error((gviz.errors && gviz.errors[0] && gviz.errors[0].detailed_message) || `Error en "${sheetName}"`);
+      }
+
+      const colLabels = (gviz.table.cols || []).map(c => String(c.label || "").trim().toLowerCase());
+      const rawRows = (gviz.table.rows || []).map(r =>
+        (r.c || []).map(cell => (cell && cell.v !== null && cell.v !== undefined ? cell.v : ""))
+      );
+
+      return { colLabels, rawRows };
+    }
+
+    function findCol(headers, candidates) {
+      for (let i = 0; i < headers.length; i++) {
+        const h = headers[i];
+        if (!h) continue;
+        if (candidates.some(c => h === c || h.includes(c))) return i;
+      }
+      return -1;
+    }
+
+    function extraerTabla(colLabels, rawRows, keywords) {
+      // Verifica si los encabezados ya vienen en colLabels o en alguna de las primeras 10 filas
+      if (colLabels.some(h => keywords.some(k => h.includes(k)))) {
+        return { headers: colLabels, startRow: 0 };
+      }
+      for (let r = 0; r < Math.min(10, rawRows.length); r++) {
+        const cand = rawRows[r].map(v => String(v || "").trim().toLowerCase());
+        if (cand.some(h => keywords.some(k => h.includes(k)))) {
+          return { headers: cand, startRow: r + 1 };
+        }
+      }
+      return { headers: colLabels, startRow: 0 };
+    }
+
     async function cargarSVG() {
       const container = document.getElementById("svgContainer");
       const res = await fetch(`${SVG_FILE}?v=${Date.now()}`);
       if (!res.ok) throw new Error(`No se pudo cargar ${SVG_FILE} (HTTP ${res.status})`);
       let svgText = await res.text();
-      svgText = svgText.replace(/<\/?ns0:/g, m => (m.startsWith("</") ? "</" : "<")).replace(/\sxmlns:ns0="[^"]*"/g, "");
+      svgText = svgText
+        .replace(/<\/?ns0:/g, m => (m.startsWith("</") ? "</" : "<"))
+        .replace(/\sxmlns:ns0="[^"]*"/g, "");
       container.innerHTML = svgText;
     }
 
@@ -450,20 +508,101 @@
       errorBanner.style.display = "none";
 
       try {
-        const res = await fetch(`${APPS_SCRIPT_URL}?t=${Date.now()}`);
-        if (!res.ok) throw new Error(`Error HTTP ${res.status} en Apps Script`);
-        const data = await res.json();
+        const [invGviz, marcasGviz] = await Promise.all([
+          fetchSheetGviz(SHEET_INVENTARIO),
+          fetchSheetGviz(SHEET_MARCAS).catch(() => null)
+        ]);
 
-        if (!data || data.ok === false) {
-          throw new Error((data && data.error) || "Respuesta inválida del Apps Script");
+        // 1. Indexar directorio de marcas (2. Cuadro Maestro Marcas)
+        const dirMarcas = new Map();
+        if (marcasGviz) {
+          const { headers: mHeaders, startRow: mStart } = extraerTabla(
+            marcasGviz.colLabels,
+            marcasGviz.rawRows,
+            ["marca / local", "marca", "estado operativo"]
+          );
+          const idxMNombre = findCol(mHeaders, ["marca / local", "marca"]);
+          const idxMCat = findCol(mHeaders, ["categoría", "categoria"]);
+          const idxMTel = findCol(mHeaders, ["teléfono atención", "telefono atencion", "teléfono"]);
+          const idxMWeb = findCol(mHeaders, ["sitio web", "web"]);
+          const idxMTarjeta = findCol(mHeaders, ["tarjeta regalo", "tarjeta"]);
+
+          for (let i = mStart; i < marcasGviz.rawRows.length; i++) {
+            const row = marcasGviz.rawRows[i];
+            const nombre = idxMNombre >= 0 ? String(row[idxMNombre] || "").trim() : "";
+            if (!nombre) continue;
+            dirMarcas.set(normKey(nombre), {
+              categoria: idxMCat >= 0 ? String(row[idxMCat] || "").trim() : "",
+              telefono: idxMTel >= 0 ? String(row[idxMTel] || "").trim() : "",
+              web: idxMWeb >= 0 ? String(row[idxMWeb] || "").trim() : "",
+              tarjeta: idxMTarjeta >= 0 ? String(row[idxMTarjeta] || "").trim() : ""
+            });
+          }
         }
 
-        const lista = Array.isArray(data.unidades) ? data.unidades : [];
-        localesSotano = lista.filter(item => {
-          const piso = String(item.piso || "Sótano").toLowerCase();
-          return piso.includes("sotano") || piso.includes("sótano");
-        });
+        // 2. Leer inventario físico (1. Inventario Físico)
+        const { headers, startRow } = extraerTabla(
+          invGviz.colLabels,
+          invGviz.rawRows,
+          ["código local", "codigo local", "ubicación / piso", "ubicacion / piso"]
+        );
 
+        const idxCodigo = findCol(headers, ["código local", "codigo local", "código", "codigo"]);
+        const idxPiso = findCol(headers, ["ubicación / piso", "ubicacion / piso", "piso"]);
+        const idxTipo = findCol(headers, ["tipo espacio", "tipo"]);
+        const idxArea = findCol(headers, ["área (m²)", "area (m2)", "área", "area"]);
+        const idxEstado = findCol(headers, ["estado físico", "estado fisico", "estado"]);
+        const idxMarca = findCol(headers, ["marca asignada", "marca"]);
+        const idxCategoria = findCol(headers, ["categoría", "categoria"]);
+        const idxObs = findCol(headers, ["observación plano", "observacion plano", "observación"]);
+
+        const filtrados = [];
+        for (let i = startRow; i < invGviz.rawRows.length; i++) {
+          const row = invGviz.rawRows[i];
+          const codigo = idxCodigo >= 0 ? String(row[idxCodigo] || "").trim() : "";
+          if (!codigo) continue;
+
+          const pisoRaw = idxPiso >= 0 ? String(row[idxPiso] || "").trim() : "";
+          const pisoNorm = normKey(pisoRaw);
+          if (!pisoNorm.includes("SOTANO")) continue;
+
+          const estadoFisico = idxEstado >= 0 ? String(row[idxEstado] || "").trim() : "";
+          const marcaRaw = idxMarca >= 0 ? String(row[idxMarca] || "").trim() : "";
+          const marcaNorm = normKey(marcaRaw);
+          const estadoNorm = normKey(estadoFisico);
+
+          const disponible =
+            estadoNorm.includes("DISPONIBLE") ||
+            estadoNorm.includes("VACANTE") ||
+            !marcaRaw ||
+            marcaNorm === "LOCAL DISPONIBLE" ||
+            marcaNorm === "DISPONIBLE";
+
+          const extraMarca = dirMarcas.get(marcaNorm) || {};
+          const catFinal =
+            (idxCategoria >= 0 ? String(row[idxCategoria] || "").trim() : "") ||
+            extraMarca.categoria ||
+            "Comercial";
+
+          const tarjetaNorm = normKey(extraMarca.tarjeta);
+          const aceptaTarjeta = ["SI", "TRUE", "1", "X", "APLICA"].includes(tarjetaNorm);
+
+          filtrados.push({
+            codigo: codigo,
+            piso: pisoRaw || "Sótano",
+            tipo_espacio: idxTipo >= 0 ? String(row[idxTipo] || "").trim() : "Local",
+            marca: disponible ? "Disponible" : marcaRaw,
+            estado: disponible ? "Disponible" : "Ocupado",
+            categoria: catFinal,
+            area_m2: idxArea >= 0 ? parseAreaM2(row[idxArea]) : 0,
+            tarjeta_regalo: aceptaTarjeta,
+            telefono: extraMarca.telefono || "",
+            web: extraMarca.web || "",
+            observacion: idxObs >= 0 ? String(row[idxObs] || "").trim() : ""
+          });
+        }
+
+        localesSotano = filtrados;
         actualizarKPIs();
         vincularSVG();
         if (codigoSeleccionado) seleccionarLocal(codigoSeleccionado);
@@ -471,7 +610,7 @@
         statusEl.textContent = `Conectado (${localesSotano.length} locales)`;
       } catch (err) {
         statusEl.textContent = "Error de conexión";
-        errorBanner.textContent = `No se pudo leer el Google Sheet: ${err.message}`;
+        errorBanner.textContent = err.message;
         errorBanner.style.display = "block";
       }
     }
@@ -547,7 +686,7 @@
           ${disponible ? "Disponible" : "Ocupado"}
         </span>
         <h2>${disponible ? "Local Disponible" : local.marca}</h2>
-        <div class="code-line">Unidad <strong>${local.codigo}</strong> · ${local.piso || "Sótano"}</div>
+        <div class="code-line">Unidad <strong>${local.codigo}</strong> · ${local.piso} (${local.tipo_espacio})</div>
 
         <div class="info-row">
           <span>Área de esta unidad</span>
@@ -555,16 +694,14 @@
         </div>
         <div class="info-row">
           <span>Categoría</span>
-          <span>${local.categoria || "Comercial"}</span>
+          <span>${local.categoria}</span>
         </div>
         <div class="info-row">
           <span>Tarjeta regalo</span>
           <span>${local.tarjeta_regalo ? "Sí acepta" : "No registra"}</span>
         </div>
-        <div class="info-row">
-          <span>Contacto</span>
-          <span>${local.contacto || "—"}</span>
-        </div>
+        ${local.telefono ? `<div class="info-row"><span>Teléfono</span><span>${local.telefono}</span></div>` : ""}
+        ${local.observacion ? `<div class="info-row"><span>Observación</span><span>${local.observacion}</span></div>` : ""}
         ${htmlEnglobado}
       `;
     }
