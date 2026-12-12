@@ -366,7 +366,7 @@
 
   <script>
     const APPS_SCRIPT_URL =
-      "https://script.google.com/macros/s/AKfycbyGdLBCiIlgE1W0uyFXXUjdlM2UPLw6jtTbjZxzSH_i4Y4KX6DVMBxxGKIkJ_DRNnA-/exec";
+      "https://script.google.com/macros/s/AKfycbys7FLDulJcZ13BLYIpf_I1o8tlps9E_E-1iYAhoeMQvZoIDoS2aIwYTcjveQcjUF5s/exec";
     const SVG_FILE = "sotano_completo.svg";
 
     let localesSotano = [];
@@ -439,7 +439,6 @@
       const res = await fetch(`${SVG_FILE}?v=${Date.now()}`);
       if (!res.ok) throw new Error(`No se pudo cargar ${SVG_FILE} (HTTP ${res.status})`);
       let svgText = await res.text();
-      // Limpia posibles prefijos ns0 si existieran
       svgText = svgText.replace(/<\/?ns0:/g, m => (m.startsWith("</") ? "</" : "<")).replace(/\sxmlns:ns0="[^"]*"/g, "");
       container.innerHTML = svgText;
     }
