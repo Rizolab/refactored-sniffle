@@ -1,0 +1,2500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centro Comercial La Estación · Planta Sótano — Wayfinding SaaS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --border-subtle: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --teal-700: #0F766E;
+      --teal-800: #115E59;
+      --emerald-500: #10B981;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --amber-100: #FEF3C7;
+      --amber-200: #FDE68A;
+      --amber-500: #F59E0B;
+      --amber-600: #D97706;
+      --amber-800: #92400E;
+      --sky-500: #0EA5E9;
+      --sky-600: #0284C7;
+      --sky-700: #0369A1;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 4px 14px -3px rgba(15, 23, 42, 0.07), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 35px -8px rgba(15, 23, 42, 0.18);
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .topbar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .topbar-inner {
+      max-width: 1700px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0F766E 0%, #065F46 100%);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.02em;
+      box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .floor-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #F0FDFA;
+      color: var(--teal-700);
+      border: 1px solid #99F6E4;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 11px;
+      background: #F8FAFC;
+      border: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald-500);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+      flex-shrink: 0;
+    }
+
+    .dot-fallback {
+      background: var(--amber-500);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);
+    }
+
+    .btn-sync {
+      border: 1px solid #99F6E4;
+      background: #F0FDFA;
+      color: var(--teal-700);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.16s ease;
+    }
+
+    .btn-sync:hover {
+      background: #CCFBF1;
+    }
+
+    .btn-modal-open {
+      border: 1px solid var(--teal-700);
+      background: var(--teal-700);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
+      transition: background 0.16s ease, transform 0.12s ease;
+    }
+
+    .btn-modal-open:hover {
+      background: var(--teal-800);
+    }
+
+    .btn-modal-open:active {
+      transform: scale(0.98);
+    }
+
+    /* ================= MAIN WORKSPACE ================= */
+    .main-wrap {
+      max-width: 1700px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 20px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    /* ================= KPI STRIP ================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 1024px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-card.emerald { border-color: #A7F3D0; }
+    .kpi-card.amber { border-color: #FDE68A; }
+    .kpi-card.sky { border-color: #BAE6FD; }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .kpi-main {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .kpi-num {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .kpi-num.emerald { color: var(--emerald-700); }
+    .kpi-num.amber { color: var(--amber-600); }
+    .kpi-num.sky { color: var(--sky-600); }
+
+    .kpi-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .kpi-chip.amber {
+      background: var(--amber-100);
+      color: var(--amber-800);
+      border: 1px solid var(--amber-200);
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10B981, #059669);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* ================= CONTROLS BAR ================= */
+    .controls-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .filters-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .search-wrap {
+      position: relative;
+      min-width: 220px;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: #94A3B8;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 28px 8px 34px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      background: #F8FAFC;
+      color: var(--text-primary);
+    }
+
+    .search-input:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--teal-700);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #E2E8F0;
+      color: #475569;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border-subtle);
+      background: #F8FAFC;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill-btn:hover {
+      background: #F1F5F9;
+      color: var(--text-primary);
+    }
+
+    .pill-btn.active {
+      background: var(--teal-700);
+      color: #FFFFFF;
+      border-color: var(--teal-700);
+      font-weight: 700;
+    }
+
+    .camera-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cam-presets {
+      display: inline-flex;
+      background: #F0FDFA;
+      border: 1px solid #CCFBF1;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+
+    .cam-preset-btn {
+      border: none;
+      background: transparent;
+      color: var(--teal-700);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .cam-preset-btn.active {
+      background: var(--teal-700);
+      color: #FFFFFF;
+    }
+
+    .zoom-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .zoom-btn {
+      border: none;
+      background: #FFFFFF;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    .zoom-btn:hover {
+      background: #F1F5F9;
+    }
+
+    .zoom-pct {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 0 8px;
+      border-left: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      min-width: 48px;
+      text-align: center;
+    }
+
+    /* ================= MAIN GRID ================= */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 1160px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ================= MAP CARD ================= */
+    .map-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .map-toolbar {
+      padding: 10px 16px;
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .legend-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .legend-entry {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .legend-box {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .legend-box.ocupado {
+      background: rgba(16, 185, 129, 0.28);
+      border: 1.6px solid #059669;
+    }
+
+    .legend-box.disponible {
+      background: rgba(245, 158, 11, 0.34);
+      border: 1.8px solid #D97706;
+    }
+
+    .legend-box.activo {
+      background: rgba(2, 132, 199, 0.45);
+      border: 2.2px solid #0369A1;
+    }
+
+    .legend-box.englobado {
+      background: rgba(13, 148, 136, 0.36);
+      border: 2px solid #0F766E;
+    }
+
+    .legend-box.servicio {
+      background: #FCE7F3;
+      border: 1.5px solid #DB2777;
+    }
+
+    .map-stage {
+      position: relative;
+      width: 100%;
+      height: 600px;
+      background-color: #F8FAFC;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+
+    @media (max-width: 768px) {
+      .map-stage {
+        height: 410px;
+      }
+    }
+
+    .map-stage.panning {
+      cursor: grabbing;
+    }
+
+    #mapa-sotano {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transform-origin: 0 0;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #mapa-sotano.no-anim {
+      transition: none;
+    }
+
+    #mapa-sotano #locales > * {
+      cursor: pointer;
+      transition: fill-opacity 0.18s ease, stroke-width 0.18s ease;
+    }
+
+    #mapa-sotano #servicios_publicos > * {
+      cursor: pointer;
+      transition: stroke-width 0.18s ease, filter 0.18s ease;
+    }
+
+    #mapa-sotano #servicios_publicos > *:hover,
+    #mapa-sotano #servicios_publicos > *.svc-selected {
+      stroke-width: 2.8 !important;
+      filter: drop-shadow(0 0 6px rgba(2, 132, 199, 0.55));
+    }
+
+    @keyframes svcPulse {
+      0%, 100% {
+        stroke-width: 2;
+      }
+      50% {
+        stroke-width: 4.6;
+      }
+    }
+
+    .svc-highlight {
+      animation: svcPulse 1.2s infinite ease-in-out;
+    }
+
+    .local-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      pointer-events: none;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .context-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      pointer-events: none;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .svg-id-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      pointer-events: none;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    /* ================= TOOLTIP ================= */
+    .tooltip-card {
+      position: fixed;
+      z-index: 60;
+      pointer-events: none;
+      background: #FFFFFF;
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 13px;
+      box-shadow: var(--shadow-lg);
+      font-size: 12px;
+      max-width: 275px;
+      display: none;
+    }
+
+    .tt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tt-id {
+      font-weight: 800;
+      color: var(--teal-700);
+      font-size: 12px;
+    }
+
+    .tt-status {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .tt-status.ocupado {
+      background: #D1FAE5;
+      color: #047857;
+    }
+
+    .tt-status.disponible {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .tt-status.servicio {
+      background: #E0F2FE;
+      color: #0369A1;
+    }
+
+    .tt-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 4px;
+    }
+
+    .tt-detail {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .tt-group {
+      margin-top: 5px;
+      padding-top: 5px;
+      border-top: 1px solid #F1F5F9;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--teal-700);
+    }
+
+    /* ================= INSPECTOR & DIRECTORY ================= */
+    .side-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .inspector-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .inspector-top {
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .inspector-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal-700);
+    }
+
+    .inspector-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    .badge-estado {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-estado.ocupado {
+      background: #D1FAE5;
+      color: #047857;
+      border: 1px solid #A7F3D0;
+    }
+
+    .badge-estado.disponible {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FDE68A;
+    }
+
+    .badge-estado.servicio {
+      background: #E0F2FE;
+      color: #0369A1;
+      border: 1px solid #BAE6FD;
+    }
+
+    .inspector-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .unit-code-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-code {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: #F1F5F9;
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .pill-floor {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: #F0FDFA;
+      color: var(--teal-700);
+      border: 1px solid #CCFBF1;
+    }
+
+    .unit-marca {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      margin-top: 4px;
+    }
+
+    .unit-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .englobado-banner {
+      background: #F0FDFA;
+      border: 1px solid #99F6E4;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 11.5px;
+      color: var(--teal-800);
+      font-weight: 600;
+    }
+
+    .englobado-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .englobado-chip {
+      border: 1px solid #5EEAD4;
+      background: #FFFFFF;
+      color: var(--teal-700);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .englobado-chip:hover {
+      background: #CCFBF1;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .meta-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 11px;
+    }
+
+    .meta-lbl {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .meta-val {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    .info-note {
+      background: #F8FAFC;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .sim-section {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sim-heading {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--teal-700);
+    }
+
+    .sim-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sim-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .lbl {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+    }
+
+    .ctrl {
+      width: 100%;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .ctrl:focus {
+      outline: none;
+      border-color: var(--teal-700);
+    }
+
+    .btn-save-unit {
+      width: 100%;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 10px;
+      background: var(--teal-700);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-save-unit:hover {
+      background: var(--teal-800);
+    }
+
+    /* Directory Card */
+    .dir-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+    }
+
+    .dir-head {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .dir-list {
+      max-height: 245px;
+      overflow-y: auto;
+    }
+
+    .dir-row {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #F1F5F9;
+      background: #FFFFFF;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .dir-row:hover {
+      background: #F8FAFC;
+    }
+
+    .dir-row.selected {
+      background: #F0FDFA;
+    }
+
+    .dir-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .dir-code {
+      font-size: 11.5px;
+      font-weight: 800;
+      background: #F1F5F9;
+      color: var(--text-primary);
+      padding: 2px 7px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .dir-marca {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dir-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dir-dot.ocupado { background: var(--emerald-500); }
+    .dir-dot.disponible { background: var(--amber-500); }
+
+    /* ================= FOOTER ================= */
+    .page-footer {
+      max-width: 1700px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 20px 20px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* ================= MODAL ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      max-width: 700px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-head {
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .modal-head p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .modal-x {
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-primary);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .access-note {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 12px;
+      color: #78350F;
+      line-height: 1.5;
+    }
+
+    .url-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .url-field {
+      flex: 1;
+      min-width: 220px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+
+    .code-box {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      background: #F8FAFC;
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .modal-foot {
+      padding: 12px 20px;
+      background: #F8FAFC;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      background: #F1F5F9;
+    }
+
+    /* ================= TOAST ================= */
+    .toast-banner {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 80;
+      background: #FFFFFF;
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      padding: 10px 15px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-logo">LE</div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">Centro Comercial La Estación</h1>
+            <span class="floor-badge">Planta Sótano · Ibagué, Tolima</span>
+          </div>
+          <p class="brand-subtitle">Paso 1 · Wayfinding SaaS · Cuadro Maestro v2 · 40 Espacios Comerciales</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="sync-status" class="sync-pill">
+          <span id="sync-dot" class="dot-live"></span>
+          <span id="sync-text">Sincronizando Sótano...</span>
+        </div>
+        <button type="button" id="btn-sync" class="btn-sync">↻ Sincronizar</button>
+        <button type="button" id="btn-open-script" class="btn-modal-open">⚙️ Apps Script</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="main-wrap">
+
+    <!-- KPI STRIP -->
+    <section class="kpi-grid" aria-label="Indicadores de la Planta Sótano">
+      <article class="kpi-card sky">
+        <div class="kpi-top">
+          <span>Total Espacios Sótano</span>
+          <span>🏬</span>
+        </div>
+        <div class="kpi-main">
+          <span id="kpi-total" class="kpi-num sky">40</span>
+        </div>
+        <p id="kpi-total-sub" class="kpi-sub">37 Locales + 3 Concesiones</p>
+      </article>
+
+      <article class="kpi-card emerald">
+        <div class="kpi-top">
+          <span>Ocupados</span>
+          <span id="kpi-ocup-pct" style="color:#047857;">82.5%</span>
+        </div>
+        <div class="kpi-main">
+          <span id="kpi-ocupados" class="kpi-num emerald">33</span>
+        </div>
+        <div class="progress-track">
+          <div id="kpi-bar" class="progress-fill" style="width: 82.5%;"></div>
+        </div>
+      </article>
+
+      <article class="kpi-card amber">
+        <div class="kpi-top">
+          <span>Disponibles</span>
+          <span>🟡</span>
+        </div>
+        <div class="kpi-main">
+          <span id="kpi-disponibles" class="kpi-num amber">7</span>
+          <span id="kpi-disp-m2" class="kpi-chip amber">205.51 m²</span>
+        </div>
+        <p id="kpi-disp-list" class="kpi-sub">P-00, P-01, P-02, P-03, P-04, P-30-D, Concesion S5</p>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span>Área Comercial m²</span>
+          <span>📐</span>
+        </div>
+        <div class="kpi-main">
+          <span id="kpi-area-total" class="kpi-num">774.26 m²</span>
+        </div>
+        <p id="kpi-area-sub" class="kpi-sub">568.75 m² ocupados · 205.51 m² disp.</p>
+      </article>
+    </section>
+
+    <!-- SEARCH, FILTER PILLS & CAMERA -->
+    <section class="controls-bar">
+      <div class="filters-left">
+        <div class="search-wrap">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input id="search-input" type="text" class="search-input" placeholder="Buscar código (P-03, P-04, P-27) o marca..." />
+          <button id="search-clear" type="button" class="search-clear" title="Limpiar">✕</button>
+        </div>
+
+        <div class="pill-group" role="group" aria-label="Filtros de locales y servicios">
+          <button type="button" class="pill-btn active" data-filter="todos">Todos (<span id="pill-cnt-todos">40</span>)</button>
+          <button type="button" class="pill-btn" data-filter="Ocupado">Ocupados (<span id="pill-cnt-ocup">33</span>)</button>
+          <button type="button" class="pill-btn" data-filter="Disponible">Disponibles (<span id="pill-cnt-disp">7</span>)</button>
+          <button type="button" class="pill-btn" data-filter="Concesion">Concesiones (3)</button>
+          <button type="button" id="btn-toggle-servicios" class="pill-btn" data-filter="servicios">🚿 Servicios</button>
+          <button type="button" id="btn-toggle-ids" class="pill-btn" aria-pressed="false">🏷️ IDs SVG</button>
+        </div>
+      </div>
+
+      <div class="camera-bar">
+        <div class="cam-presets">
+          <button type="button" id="preset-general" class="cam-preset-btn active">Vista General</button>
+          <button type="button" id="preset-isla" class="cam-preset-btn">Isla Central</button>
+          <button type="button" id="preset-norte" class="cam-preset-btn">Zona Norte</button>
+        </div>
+
+        <div class="zoom-box">
+          <button type="button" id="btn-zoom-out" class="zoom-btn" title="Alejar">−</button>
+          <span id="zoom-readout" class="zoom-pct">100%</span>
+          <button type="button" id="btn-zoom-in" class="zoom-btn" title="Acercar">+</button>
+          <button type="button" id="btn-zoom-reset" class="zoom-btn" style="color:#0F766E; border-left:1px solid #E2E8F0;" title="Restablecer">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAP + INSPECTOR GRID -->
+    <section class="content-grid">
+      <div class="map-card">
+        <div class="map-toolbar">
+          <div class="legend-list">
+            <span class="legend-entry"><span class="legend-box ocupado"></span> Ocupado</span>
+            <span class="legend-entry"><span class="legend-box disponible"></span> Disponible</span>
+            <span class="legend-entry"><span class="legend-box englobado"></span> Englobado</span>
+            <span class="legend-entry"><span class="legend-box activo"></span> Seleccionado</span>
+            <span class="legend-entry"><span class="legend-box servicio"></span> Servicios / Baños</span>
+          </div>
+          <span style="font-size:11px; color:#64748B;">Arrastra para mover · Rueda para zoom · Clic para inspeccionar</span>
+        </div>
+
+        <div id="map-stage" class="map-stage">
+          <div id="tooltip-card" class="tooltip-card">
+            <div class="tt-header">
+              <span id="tt-id" class="tt-id">P-03</span>
+              <span id="tt-status" class="tt-status ocupado">Ocupado</span>
+            </div>
+            <div id="tt-name" class="tt-name">ÓSCAR ORTIZ PELUQUERÍA</div>
+            <div id="tt-detail" class="tt-detail">45.90 m² · Salud y Belleza · Sótano</div>
+            <div id="tt-group" class="tt-group hidden"></div>
+          </div>
+
+          <!-- Exact sotano_completo.svg geometry (1920x1080) -->
+          <svg id="mapa-sotano" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+            <g id="estructura">
+              <g id="vias_acceso" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1">
+                <polygon id="av_ambala" points="10,60 410,60 125,680 10,680" />
+                <polygon id="calle_60" points="1740,60 1910,60 1910,1040 1630,1040" />
+              </g>
+              <g id="zona_parqueaderos">
+                <rect id="parqueo_norte_1" x="460" y="130" width="82" height="450" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+                <rect id="parqueo_norte_2" x="575" y="130" width="145" height="450" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+                <rect id="parqueo_norte_3" x="755" y="130" width="145" height="450" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+                <rect id="parqueo_norte_4" x="935" y="130" width="145" height="450" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+                <rect id="parqueo_norte_5" x="1115" y="130" width="145" height="450" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+                <rect id="parqueo_motos" x="372" y="260" width="70" height="325" rx="4" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1" stroke-dasharray="3 3" />
+                <rect id="parqueo_so_1" x="175" y="695" width="75" height="165" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+                <rect id="parqueo_so_2" x="285" y="695" width="135" height="165" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+                <rect id="parqueo_so_3" x="455" y="695" width="135" height="165" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+                <rect id="parqueo_so_4" x="625" y="695" width="55" height="165" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+                <rect id="parqueo_sur_perimetral" x="165" y="895" width="1410" height="42" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+                <rect id="parqueo_se_1" x="1175" y="695" width="75" height="165" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+                <rect id="parqueo_se_2" x="1285" y="695" width="72" height="165" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+                <rect id="parqueo_se_3" x="1390" y="695" width="225" height="165" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+              </g>
+              <g id="rampas_vehiculares"></g>
+              <g id="zonas_tecnicas" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1">
+                <rect id="bodega_local_ancla" x="1405" y="215" width="245" height="195" rx="4" />
+                <rect id="subestacion_norte" x="1295" y="122" width="48" height="125" />
+                <rect id="cuarto_transferencias" x="1300" y="595" width="95" height="78" />
+              </g>
+              <g id="detalle_isla_central">
+                <rect id="jardin_norte" x="855" y="730" width="115" height="26" rx="4" fill="#DCFCE7" stroke="#22C55E" stroke-width="1" />
+                <rect id="jardin_sur" x="855" y="776" width="115" height="26" rx="4" fill="#DCFCE7" stroke="#22C55E" stroke-width="1" />
+                <path id="espejo_de_agua" d="M844,734 H854 V759 H971 V734 H981 V798 H971 V771 H854 V798 H844 Z" fill="#BAE6FD" stroke="#0284C7" stroke-width="1" />
+                <rect id="rampa_electrica_bajada" x="786.06" y="714.49" width="198.72" height="11.23" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.2" />
+                <rect id="rampa_electrica_subida" x="786.06" y="810.62" width="198.72" height="11.23" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2" />
+                <rect id="escalera_fija_isla" x="698" y="756" width="22" height="34" fill="#E2E8F0" stroke="#64748B" stroke-width="1" />
+                <circle id="cajeros_pago_isla" cx="1054" cy="766" r="9" fill="#F1F5F9" stroke="#64748B" stroke-width="1" />
+                <rect id="ascensor_panoramico" x="1114" y="755" width="22" height="22" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2" />
+              </g>
+              <path d="M243.32,589.78c-16.38,2.19-27.96,9.26-34.74,21.22L56.09,884.41c-3.91,10.86-3.96,21.6,0,32.21,3.66,8.74,9.48,16.04,16.99,22.2,7.99,5.13,18.01,8.05,29.12,7.77h1485.99c20.58-4.75,34.75-15.7,40.23-35.05l57.19-284.53c.92-20.03-6.88-32.66-24.76-36.79h-269.53v-68.81h6.82v-107.18h252.51c1.28,5.61,3.98,9.34,9.03,9.98h27.09V121.62H453.49l-102.69,221.81v245.05l-107.48,1.29Z" fill="none" stroke="#475569" stroke-miterlimit="10" stroke-width="1.4" />
+              <rect id="isla_perimetro" x="694.22" y="677.67" width="445.21" height="148.27" fill="none" stroke="#475569" stroke-miterlimit="10" stroke-width="1.3" />
+            </g>
+
+            <g id="servicios_publicos">
+              <rect id="Baño_hombres" x="1477.64" y="633.85" width="49.79" height="43.53" fill="#DBEAFE" stroke="#2563EB" stroke-miterlimit="10" stroke-width="1.4" />
+              <rect id="Baño_mujeres" x="1477.64" y="590.32" width="49.79" height="43.53" fill="#FCE7F3" stroke="#DB2777" stroke-miterlimit="10" stroke-width="1.4" />
+              <rect id="Ascensor_carga" x="1404.17" y="596.7" width="16.34" height="31.4" fill="#E0F2FE" stroke="#0284C7" stroke-miterlimit="10" stroke-width="1.2" />
+              <rect id="Ascensor_60" x="1366.26" y="771.34" width="19.4" height="41.49" fill="#E0F2FE" stroke="#0284C7" stroke-miterlimit="10" stroke-width="1.2" />
+              <rect id="Ascensor_ambala" x="353.57" y="773.34" width="19.83" height="41.7" fill="#E0F2FE" stroke="#0284C7" stroke-miterlimit="10" stroke-width="1.2" />
+            </g>
+
+            <g id="locales">
+              <rect id="P-00" x="1344.43" y="121.62" width="43.67" height="61.23" fill="#F59E0B" fill-opacity="0.34" stroke="#D97706" stroke-miterlimit="10" stroke-width="1.8" />
+              <rect id="P-01" x="1388.1" y="121.62" width="42.73" height="61.23" fill="#F59E0B" fill-opacity="0.34" stroke="#D97706" stroke-miterlimit="10" stroke-width="1.8" />
+              <rect id="P-02" x="1430.83" y="121.62" width="42.73" height="61.23" fill="#F59E0B" fill-opacity="0.34" stroke="#D97706" stroke-miterlimit="10" stroke-width="1.8" />
+              <rect id="P-03" x="1473.55" y="121.62" width="43.74" height="61.23" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-04" x="1517.29" y="121.62" width="43.74" height="61.23" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-05" x="1561.03" y="121.62" width="43.74" height="61.23" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-06" x="1604.77" y="121.62" width="42.82" height="61.23" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-07" x="779.73" y="729.93" width="62.24" height="39.13" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-08" x="779.73" y="769.06" width="62.24" height="37.42" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-09" x="694.5" y="801.93" width="33.54" height="25.01" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-10" x="694.22" y="722.22" width="33.66" height="28.8" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-11" x="694.22" y="677.67" width="33.66" height="44.56" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="Concesión S2" x="528.55" y="514.89" width="26.53" height="31.83" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="Concesión S4" x="711.67" y="761.56" width="7.53" height="7.82" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="Concesión S5" x="711.67" y="769.37" width="7.53" height="7.82" fill="#F59E0B" fill-opacity="0.34" stroke="#D97706" stroke-miterlimit="10" stroke-width="1.8" />
+              <path id="P-27" d="M245.88,589.85h28.21v87.92h-102.74l36.03-64.53c7.46-14.37,22.31-23.39,38.5-23.39Z" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-12" x="751.3" y="677.67" width="25.87" height="14.82" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-13" x="777.17" y="677.67" width="25.87" height="14.82" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-14" x="803.04" y="677.67" width="25.87" height="14.82" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-15" x="828.91" y="677.67" width="25.87" height="14.82" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-16" x="854.79" y="677.67" width="25.87" height="14.82" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-17" x="880.66" y="677.67" width="25.87" height="14.82" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-18" x="906.53" y="677.67" width="25.87" height="14.82" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-19" x="932.4" y="677.67" width="25.87" height="14.82" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-20" x="958.28" y="677.67" width="25.87" height="14.82" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-21" x="984.15" y="677.67" width="25.87" height="14.82" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-22" x="1010.02" y="677.67" width="25.87" height="14.82" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-23" x="1035.89" y="677.67" width="25.87" height="14.82" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-24" x="1061.77" y="677.67" width="25.87" height="14.82" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-28" x="1087.64" y="677.67" width="25.87" height="14.82" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-29" x="1113.51" y="677.67" width="25.87" height="38.23" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-25-A" x="984.79" y="710.87" width="24.26" height="24.26" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-25-B" x="984.79" y="735.13" width="24.26" height="22.89" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-25-C" x="984.79" y="758.02" width="24.26" height="22.64" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-26-A" x="984.79" y="780.66" width="24.26" height="22.64" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-26-B" x="984.79" y="803.3" width="24.26" height="22.64" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-30-A" x="1029.47" y="804.51" width="29.28" height="21.43" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-30-B" x="1058.74" y="804.51" width="29.28" height="21.43" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-30-C" x="1110.15" y="779.81" width="29.28" height="46.13" fill="#10B981" fill-opacity="0.28" stroke="#059669" stroke-miterlimit="10" stroke-width="1.6" />
+              <rect id="P-30-D" x="1095.09" y="808" width="10.21" height="17.94" fill="#F59E0B" fill-opacity="0.34" stroke="#D97706" stroke-miterlimit="10" stroke-width="1.8" />
+            </g>
+
+            <g id="capa-etiquetas-sotano"></g>
+            <g id="capa-ids-svg" class="hidden"></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- RIGHT INSPECTOR & DIRECTORY -->
+      <aside class="side-col">
+        <div class="inspector-card">
+          <div class="inspector-top">
+            <div>
+              <div class="inspector-kicker">Inspector · Piso: Sótano</div>
+              <h2 id="insp-title" class="inspector-title">P-03 · Local</h2>
+            </div>
+            <span id="insp-badge" class="badge-estado ocupado">Ocupado</span>
+          </div>
+
+          <div id="insp-unit-panel" class="inspector-body">
+            <div>
+              <div class="unit-code-row">
+                <span id="insp-code" class="pill-code">P-03</span>
+                <span class="pill-floor">Piso: Sótano</span>
+              </div>
+              <h3 id="insp-marca" class="unit-marca">ÓSCAR ORTIZ PELUQUERÍA</h3>
+              <p id="insp-cat" class="unit-sub">Salud y Belleza · Sótano</p>
+            </div>
+
+            <div id="insp-englobado" class="englobado-banner hidden">
+              <div id="insp-englobado-text">Marca englobada en Sótano</div>
+              <div id="insp-englobado-chips" class="englobado-chips"></div>
+            </div>
+
+            <div class="meta-grid">
+              <div class="meta-box">
+                <span class="meta-lbl">Área Unidad</span>
+                <span id="insp-area" class="meta-val">45.90 m²</span>
+              </div>
+              <div class="meta-box">
+                <span class="meta-lbl">Tipo</span>
+                <span id="insp-tipo" class="meta-val">Local</span>
+              </div>
+            </div>
+
+            <div class="info-note" id="insp-note">Zona Noreste</div>
+
+            <div class="sim-section">
+              <div class="sim-heading">Simulación en Vivo (Solo Sótano)</div>
+              <div class="sim-card">
+                <div class="sim-cols">
+                  <div>
+                    <label for="edit-estado" class="lbl">Estado</label>
+                    <select id="edit-estado" class="ctrl">
+                      <option value="Ocupado">Ocupado</option>
+                      <option value="Disponible">Disponible</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="edit-categoria" class="lbl">Categoría</label>
+                    <input id="edit-categoria" type="text" class="ctrl" />
+                  </div>
+                </div>
+                <div>
+                  <label for="edit-marca" class="lbl">Marca / Nombre Comercial</label>
+                  <input id="edit-marca" type="text" class="ctrl" />
+                </div>
+                <button type="button" id="btn-save-edit" class="btn-save-unit">Guardar en simulación del Sótano</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="insp-svc-panel" class="inspector-body hidden">
+            <div>
+              <div class="unit-code-row">
+                <span id="svc-id" class="pill-code">Baño_mujeres</span>
+                <span class="pill-floor">Servicio Público · Sótano</span>
+              </div>
+              <h3 id="svc-title" class="unit-marca">Baño Público — Mujeres</h3>
+            </div>
+            <div class="info-note" id="svc-desc">Ubicado en el costado oriental de la Planta Sótano.</div>
+          </div>
+        </div>
+
+        <div class="dir-card">
+          <div class="dir-head">
+            <span>Locales y Concesiones (Sótano)</span>
+            <span id="dir-count" style="font-size:11px; color:#64748B;">40</span>
+          </div>
+          <div id="dir-list" class="dir-list"></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- SUBTLE FOOTER NOTE -->
+  <footer class="page-footer">
+    <span>Centro Comercial La Estación · Planta Sótano · Filtro estricto por piso (<code>Sótano</code>)</span>
+    <span>Si el endpoint de Apps Script no responde JSON o requiere acceso público, permanece activo el respaldo de 40 unidades del Sótano (revisa en implementación: <strong>Quién tiene acceso: Cualquier persona</strong>).</span>
+  </footer>
+
+  <!-- MODAL GOOGLE APPS SCRIPT -->
+  <div id="modal-script" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-script-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-script-title">Sincronización Google Apps Script · Sótano</h3>
+          <p>Filtra estrictamente filas donde <code>Ubicación / Piso === "Sótano"</code></p>
+        </div>
+        <button type="button" id="btn-close-script" class="modal-x">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="access-note">
+          <strong>Nota de acceso y CORS:</strong> Si el endpoint de Google Apps Script no devuelve JSON o el navegador bloquea la respuesta, la aplicación mantiene el respaldo de las 40 unidades del Sótano. En Apps Script ve a <strong>Implementar &gt; Administrar implementaciones</strong> y verifica que <strong>Ejecutar como: Yo</strong> y <strong>Quién tiene acceso: Cualquier persona</strong>.
+        </div>
+
+        <div>
+          <label for="script-url-input" style="font-weight:700; color:#0F172A;">URL de la Web App (<code>/exec</code>):</label>
+          <div class="url-bar">
+            <input id="script-url-input" type="url" class="url-field" />
+            <button type="button" id="btn-apply-url" class="btn-save-unit" style="width:auto; padding:8px 14px;">Sincronizar ahora</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+            <strong style="color:#0F172A;"><code>Code.gs</code> para filtrar solo Sótano:</strong>
+            <button type="button" id="btn-copy-gs" class="btn-outline">📋 Copiar Code.gs</button>
+          </div>
+          <textarea id="gs-code" class="code-box" rows="11" readonly>function doGet(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName('1. Inventario Físico') || ss.getSheets()[0];
+  const rows = sheet.getDataRange().getValues();
+  rows.shift();
+
+  const unidades = rows
+    .filter(r => {
+      const piso = String(r[1] || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+      return piso === 'sotano' || piso === 'planta sotano';
+    })
+    .map(r => ({
+      codigo: String(r[0] || '').trim(),
+      piso: 'Sótano',
+      tipo: String(r[2] || 'Local').trim(),
+      area: Number(String(r[3] || 0).replace(',', '.')) || 0,
+      marca: String(r[4] || 'LOCAL DISPONIBLE').trim(),
+      estado: String(r[5] || 'Disponible').trim(),
+      categoria: String(r[6] || 'Comercialización').trim(),
+      observacion: String(r[7] || '').trim()
+    }));
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ ok: true, piso: 'Sótano', count: unidades.length, unidades: unidades }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <span id="modal-feedback" style="color:#0F766E; font-weight:700;">Listo</span>
+        <button type="button" id="btn-close-script-foot" class="btn-outline">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast-banner">
+    <span class="dot-live"></span>
+    <span id="toast-text"></span>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL_DEFAULT =
+      'https://script.google.com/macros/s/AKfycbytZMrLCvFz__1JLLnwTgsDH_ggqdptxebOIhBcl2rFaLEr18A-k2L7VMgOqefCxFFf/exec';
+
+    // Exact 40 commercial unit IDs in sotano_completo.svg
+    const SOTANO_UNIT_IDS = [
+      'P-00', 'P-01', 'P-02', 'P-03', 'P-04', 'P-05', 'P-06',
+      'P-07', 'P-08', 'P-09', 'P-10', 'P-11',
+      'Concesión S2', 'Concesión S4', 'Concesión S5',
+      'P-27',
+      'P-12', 'P-13', 'P-14', 'P-15', 'P-16', 'P-17', 'P-18',
+      'P-19', 'P-20', 'P-21', 'P-22', 'P-23', 'P-24', 'P-28', 'P-29',
+      'P-25-A', 'P-25-B', 'P-25-C', 'P-26-A', 'P-26-B',
+      'P-30-A', 'P-30-B', 'P-30-C', 'P-30-D'
+    ];
+
+    const CODE_ALIASES = {
+      'P00': 'P-00', 'P01': 'P-01', 'P02': 'P-02', 'P03': 'P-03',
+      'P04': 'P-04', 'P05': 'P-05', 'P06': 'P-06', 'P07': 'P-07',
+      'P08': 'P-08', 'P09': 'P-09', 'P10': 'P-10', 'P11': 'P-11',
+      'P12': 'P-12', 'P13': 'P-13', 'P14': 'P-14', 'P15': 'P-15',
+      'P16': 'P-16', 'P17': 'P-17', 'P18': 'P-18', 'P19': 'P-19',
+      'P20': 'P-20', 'P21': 'P-21', 'P22': 'P-22', 'P23': 'P-23',
+      'P24': 'P-24', 'P25A': 'P-25-A', 'P25B': 'P-25-B', 'P25C': 'P-25-C',
+      'P26A': 'P-26-A', 'P26B': 'P-26-B', 'P27': 'P-27', 'P28': 'P-28',
+      'P29': 'P-29', 'P30A': 'P-30-A', 'P30B': 'P-30-B', 'P30C': 'P-30-C',
+      'P30D': 'P-30-D',
+      'CONCESION S2': 'Concesión S2', 'CONCESION_S2': 'Concesión S2', 'S2': 'Concesión S2',
+      'CONCESION S4': 'Concesión S4', 'CONCESION_S4': 'Concesión S4', 'S4': 'Concesión S4',
+      'CONCESION S5': 'Concesión S5', 'CONCESION_S5': 'Concesión S5', 'S5': 'Concesión S5'
+    };
+
+    // Exact 40 Sótano records (P-03 = Óscar Ortiz Peluqueria; P-04, P-05, P-06 = EL NUEVO DIA englobados)
+    const SOTANO_FALLBACK_UNITS = [
+      { codigo: 'P-00', piso: 'Sótano', tipo: 'Local', area: 49.57, estado: 'Disponible', marca: 'LOCAL DISPONIBLE', categoria: 'Comercialización', observacion: 'Zona Noreste · Frente amplio' },
+      { codigo: 'P-01', piso: 'Sótano', tipo: 'Local', area: 45.90, estado: 'Disponible', marca: 'LOCAL DISPONIBLE', categoria: 'Comercialización', observacion: 'Zona Noreste' },
+      { codigo: 'P-02', piso: 'Sótano', tipo: 'Local', area: 45.90, estado: 'Disponible', marca: 'LOCAL DISPONIBLE', categoria: 'Comercialización', observacion: 'Zona Noreste' },
+      { codigo: 'P-03', piso: 'Sótano', tipo: 'Local', area: 45.90, estado: 'Ocupado', marca: 'ÓSCAR ORTIZ PELUQUERÍA', categoria: 'Salud y Belleza', observacion: 'Zona Noreste' },
+      { codigo: 'P-04', piso: 'Sótano', tipo: 'Local', area: 45.90, estado: 'Ocupado', marca: 'EL NUEVO DIA', categoria: 'Medios y Servicios', observacion: 'Englobado con P-05 y P-06 · Zona Noreste' },
+      { codigo: 'P-05', piso: 'Sótano', tipo: 'Local', area: 45.90, estado: 'Ocupado', marca: 'EL NUEVO DIA', categoria: 'Medios y Servicios', observacion: 'Englobado con P-04 y P-06 · Zona Noreste' },
+      { codigo: 'P-06', piso: 'Sótano', tipo: 'Local', area: 49.16, estado: 'Ocupado', marca: 'EL NUEVO DIA', categoria: 'Medios y Servicios', observacion: 'Englobado con P-04 y P-05 · Zona Noreste' },
+      { codigo: 'P-07', piso: 'Sótano', tipo: 'Local', area: 40.56, estado: 'Ocupado', marca: 'LUXURI', categoria: 'Vestuario', observacion: 'Isla Central · Frente a espejo de agua' },
+      { codigo: 'P-08', piso: 'Sótano', tipo: 'Local', area: 40.56, estado: 'Ocupado', marca: 'WB MEDIAS', categoria: 'Vestuario', observacion: 'Isla Central · Frente a espejo de agua' },
+      { codigo: 'P-09', piso: 'Sótano', tipo: 'Local', area: 17.74, estado: 'Ocupado', marca: 'CAMBIOS Y CAMBIOS', categoria: 'Servicios', observacion: 'Isla Central · Costado oeste' },
+      { codigo: 'P-10', piso: 'Sótano', tipo: 'Local', area: 17.74, estado: 'Ocupado', marca: 'CONSEJOS FIT', categoria: 'Salud y Belleza', observacion: 'Isla Central · Costado oeste' },
+      { codigo: 'P-11', piso: 'Sótano', tipo: 'Local', area: 26.20, estado: 'Ocupado', marca: 'FLOR HERMOSA', categoria: 'Hogar y Decoración', observacion: 'Isla Central · Esquina noroeste' },
+      { codigo: 'Concesión S2', piso: 'Sótano', tipo: 'Concesión', area: 6.00, estado: 'Ocupado', marca: 'CASCOS SOMETHING SECURE', categoria: 'Accesorios', observacion: 'Corredor acceso Av. Ambalá' },
+      { codigo: 'Concesión S4', piso: 'Sótano', tipo: 'Concesión', area: 6.00, estado: 'Ocupado', marca: 'MARÍA CAMILA ANDRADE', categoria: 'Accesorios', observacion: 'Corredor oeste Isla Central' },
+      { codigo: 'Concesión S5', piso: 'Sótano', tipo: 'Concesión', area: 6.00, estado: 'Disponible', marca: 'LOCAL DISPONIBLE', categoria: 'Comercialización', observacion: 'Corredor oeste Isla Central' },
+      { codigo: 'P-27', piso: 'Sótano', tipo: 'Local', area: 106.40, estado: 'Ocupado', marca: 'LAVADERO WASH N GO', categoria: 'Servicios', observacion: 'Acceso occidental Av. Ambalá' },
+      { codigo: 'P-12', piso: 'Sótano', tipo: 'Local', area: 7.83, estado: 'Ocupado', marca: 'LINA NAVAS', categoria: 'Accesorios', observacion: 'Corredor superior Isla Central' },
+      { codigo: 'P-13', piso: 'Sótano', tipo: 'Local', area: 6.87, estado: 'Ocupado', marca: 'LINA NAVAS', categoria: 'Accesorios', observacion: 'Corredor superior Isla Central' },
+      { codigo: 'P-14', piso: 'Sótano', tipo: 'Local', area: 6.87, estado: 'Ocupado', marca: 'DELIBONOS', categoria: 'Comidas', observacion: 'Corredor superior Isla Central' },
+      { codigo: 'P-15', piso: 'Sótano', tipo: 'Local', area: 6.87, estado: 'Ocupado', marca: 'HELADOS LA VALENTINA', categoria: 'Comidas', observacion: 'Corredor superior Isla Central' },
+      { codigo: 'P-16', piso: 'Sótano', tipo: 'Local', area: 6.87, estado: 'Ocupado', marca: 'EL ARABE', categoria: 'Comidas', observacion: 'Corredor superior Isla Central' },
+      { codigo: 'P-17', piso: 'Sótano', tipo: 'Local', area: 6.87, estado: 'Ocupado', marca: 'MEDINAT', categoria: 'Salud y Belleza', observacion: 'Corredor superior Isla Central' },
+      { codigo: 'P-18', piso: 'Sótano', tipo: 'Local', area: 6.87, estado: 'Ocupado', marca: 'DIGIER', categoria: 'Tecnología', observacion: 'Corredor superior Isla Central' },
+      { codigo: 'P-19', piso: 'Sótano', tipo: 'Local', area: 6.87, estado: 'Ocupado', marca: 'CELLPHONE', categoria: 'Tecnología', observacion: 'Corredor superior Isla Central' },
+      { codigo: 'P-20', piso: 'Sótano', tipo: 'Local', area: 6.87, estado: 'Ocupado', marca: 'MAC SHOP', categoria: 'Tecnología', observacion: 'Corredor superior Isla Central' },
+      { codigo: 'P-21', piso: 'Sótano', tipo: 'Local', area: 6.87, estado: 'Ocupado', marca: 'ACCESORIOS MOBILE', categoria: 'Tecnología', observacion: 'Corredor superior Isla Central' },
+      { codigo: 'P-22', piso: 'Sótano', tipo: 'Local', area: 6.87, estado: 'Ocupado', marca: 'MI PERRO', categoria: 'Mascotas', observacion: 'Corredor superior Isla Central' },
+      { codigo: 'P-23', piso: 'Sótano', tipo: 'Local', area: 6.87, estado: 'Ocupado', marca: 'SENTHIA', categoria: 'Salud y Belleza', observacion: 'Corredor superior Isla Central' },
+      { codigo: 'P-24', piso: 'Sótano', tipo: 'Local', area: 6.87, estado: 'Ocupado', marca: 'NOVA', categoria: 'Accesorios', observacion: 'Corredor superior Isla Central' },
+      { codigo: 'P-28', piso: 'Sótano', tipo: 'Local', area: 6.87, estado: 'Ocupado', marca: 'COSECHAS', categoria: 'Bebidas', observacion: 'Corredor superior Isla Central' },
+      { codigo: 'P-29', piso: 'Sótano', tipo: 'Local', area: 18.08, estado: 'Ocupado', marca: 'OLD BARBER', categoria: 'Servicios', observacion: 'Esquina noreste Isla Central' },
+      { codigo: 'P-25-A', piso: 'Sótano', tipo: 'Local', area: 9.60, estado: 'Ocupado', marca: 'TIENDA TECNO', categoria: 'Tecnología', observacion: 'Costado este espejo de agua' },
+      { codigo: 'P-25-B', piso: 'Sótano', tipo: 'Local', area: 9.30, estado: 'Ocupado', marca: 'PERFUMARTE', categoria: 'Salud y Belleza', observacion: 'Costado este espejo de agua' },
+      { codigo: 'P-25-C', piso: 'Sótano', tipo: 'Local', area: 8.70, estado: 'Ocupado', marca: 'PERFUMARTE', categoria: 'Salud y Belleza', observacion: 'Costado este espejo de agua' },
+      { codigo: 'P-26-A', piso: 'Sótano', tipo: 'Local', area: 9.30, estado: 'Ocupado', marca: 'OROZ JOYERÍA', categoria: 'Joyería', observacion: 'Costado este espejo de agua' },
+      { codigo: 'P-26-B', piso: 'Sótano', tipo: 'Local', area: 9.00, estado: 'Ocupado', marca: 'MUNDO PHONE', categoria: 'Tecnología', observacion: 'Costado este espejo de agua' },
+      { codigo: 'P-30-A', piso: 'Sótano', tipo: 'Local', area: 8.80, estado: 'Ocupado', marca: 'BACANO', categoria: 'Accesorios', observacion: 'Remate sur-este Isla Central' },
+      { codigo: 'P-30-B', piso: 'Sótano', tipo: 'Local', area: 8.80, estado: 'Ocupado', marca: 'OREJITAS MÁGICAS', categoria: 'Accesorios', observacion: 'Remate sur-este Isla Central' },
+      { codigo: 'P-30-C', piso: 'Sótano', tipo: 'Local', area: 22.63, estado: 'Ocupado', marca: 'COLOMBIAN FIT', categoria: 'Vestuario', observacion: 'Junto a ascensor panorámico' },
+      { codigo: 'P-30-D', piso: 'Sótano', tipo: 'Local', area: 2.34, estado: 'Disponible', marca: 'LOCAL DISPONIBLE', categoria: 'Comercialización', observacion: 'Módulo compacto esquina sur-este' }
+    ];
+
+    const SERVICIOS_SOTANO = {
+      'Baño_mujeres': {
+        titulo: 'Baño Público — Mujeres',
+        desc: 'Batería sanitaria para mujeres en el sector oriental de la Planta Sótano.'
+      },
+      'Baño_hombres': {
+        titulo: 'Baño Público — Hombres',
+        desc: 'Batería sanitaria para hombres en el sector oriental de la Planta Sótano.'
+      },
+      'Ascensor_carga': {
+        titulo: 'Ascensor de Carga',
+        desc: 'Ascensor de servicio y carga en el costado oriental del Sótano.'
+      },
+      'Ascensor_60': {
+        titulo: 'Ascensor Calle 60',
+        desc: 'Conexión vertical hacia pisos superiores en el costado sur-oriental.'
+      },
+      'Ascensor_ambala': {
+        titulo: 'Ascensor Av. Ambalá',
+        desc: 'Conexión vertical hacia pisos superiores en el costado sur-occidental.'
+      }
+    };
+
+    const CANONICAL_SET = new Map(SOTANO_UNIT_IDS.map(id => [id.toUpperCase(), id]));
+
+    function normStr(val) {
+      return String(val || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim()
+        .replace(/\s+/g, ' ')
+        .toUpperCase();
+    }
+
+    function resolveSotanoId(raw) {
+      if (!raw) return null;
+      const upper = normStr(raw);
+      if (CANONICAL_SET.has(upper)) return CANONICAL_SET.get(upper);
+      const compact = upper.replace(/-/g, '');
+      if (CODE_ALIASES[compact]) return CODE_ALIASES[compact];
+      if (CODE_ALIASES[upper]) return CODE_ALIASES[upper];
+      return null;
+    }
+
+    // Strict filter so other floors (e.g. Piso 1 / VELVO) never cross into Sótano
+    function isSotanoFloor(row) {
+      const floorVal =
+        row.ubicacion ?? row.Ubicacion ?? row.ubicación ?? row.Ubicación ??
+        row.piso ?? row.Piso ?? row.nivel ?? row.Nivel ?? '';
+      const f = normStr(floorVal);
+      if (!f) return false;
+      return f === 'SOTANO' || f === 'PLANTA SOTANO' || f.startsWith('SOTANO');
+    }
+
+    function normalizeEstado(rawEstado, rawMarca) {
+      const e = normStr(rawEstado);
+      if (e.includes('DISPONIBLE') || e.includes('VACANTE') || e.includes('LIBRE')) return 'Disponible';
+      if (e.includes('OCUPADO') || e.includes('ARRENDADO') || e.includes('ACTIVO')) return 'Ocupado';
+      const m = normStr(rawMarca);
+      if (!m || m.includes('DISPONIBLE') || m.includes('VACANTE')) return 'Disponible';
+      return 'Ocupado';
+    }
+
+    let unitMap = new Map();
+    let unitList = [];
+    let currentFilter = 'todos';
+    let currentQuery = '';
+    let selectedId = 'P-03';
+    let hoveredId = null;
+    let showSvgIds = false;
+    let scriptUrl = localStorage.getItem('la_estacion_sotano_gs_url') || APPS_SCRIPT_URL_DEFAULT;
+
+    function getGroupedUnitsForMarca(marca, estado) {
+      if (!marca || estado !== 'Ocupado') return [];
+      const key = normStr(marca);
+      if (!key || key.includes('DISPONIBLE') || key.includes('VACANTE')) return [];
+      return unitList.filter(u => u.estado === 'Ocupado' && normStr(u.marca) === key);
+    }
+
+    function loadSotanoUnits(rawRows, isLive = false) {
+      const base = new Map(SOTANO_FALLBACK_UNITS.map(u => [u.codigo, { ...u }]));
+
+      if (Array.isArray(rawRows) && rawRows.length > 0) {
+        rawRows.forEach(item => {
+          if (!item || typeof item !== 'object') return;
+          if (!isSotanoFloor(item)) return;
+
+          const rawCode =
+            item.codigo ?? item.Codigo ?? item.código ?? item.Código ??
+            item['Código Local'] ?? item.local ?? item.Local ?? item.id ?? item.ID ?? '';
+          const id = resolveSotanoId(rawCode);
+          if (!id || !base.has(id)) return;
+
+          const prev = base.get(id);
+          const rawMarca =
+            item.marca ?? item.Marca ?? item['Marca Asignada (Desplegable)'] ??
+            item.nombre_comercial ?? item.comercio ?? prev.marca;
+          const cleanMarca = String(rawMarca || 'LOCAL DISPONIBLE').trim() || 'LOCAL DISPONIBLE';
+
+          const rawEstado =
+            item.estado ?? item.Estado ?? item['Estado Físico'] ??
+            item.disponibilidad ?? prev.estado;
+          const estado = normalizeEstado(rawEstado, cleanMarca);
+
+          const rawArea =
+            item.area ?? item.Area ?? item.área ?? item.Área ??
+            item['Área (m²)'] ?? item.area_m2 ?? prev.area;
+          const parsedArea = parseFloat(String(rawArea).replace(',', '.'));
+
+          const rawCat =
+            item.categoria ?? item.Categoria ?? item.categoría ?? item.Categoría ??
+            item['Categoría (Auto)'] ?? item.rubro ?? prev.categoria;
+
+          const rawObs =
+            item.observacion ?? item.Observacion ?? item.observación ?? item.Observación ??
+            item.notas ?? prev.observacion;
+
+          base.set(id, {
+            ...prev,
+            codigo: id,
+            piso: 'Sótano',
+            tipo: id.startsWith('Concesión') ? 'Concesión' : (item.tipo || prev.tipo || 'Local'),
+            area: Number.isFinite(parsedArea) && parsedArea > 0 ? parsedArea : prev.area,
+            marca: estado === 'Disponible' && !rawMarca ? 'LOCAL DISPONIBLE' : cleanMarca,
+            estado: estado,
+            categoria: String(rawCat || prev.categoria).trim(),
+            observacion: String(rawObs || prev.observacion).trim()
+          });
+        });
+      }
+
+      unitMap = new Map();
+      SOTANO_UNIT_IDS.forEach(id => unitMap.set(id, base.get(id)));
+      unitList = SOTANO_UNIT_IDS.map(id => unitMap.get(id));
+
+      updateSyncBadge(isLive);
+      selectItem(selectedId, false);
+    }
+
+    function updateSyncBadge(isLive) {
+      const dot = document.getElementById('sync-dot');
+      const txt = document.getElementById('sync-text');
+      const time = new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+      if (isLive) {
+        dot.classList.remove('dot-fallback');
+        txt.textContent = `Apps Script · ${time}`;
+      } else {
+        dot.classList.add('dot-fallback');
+        txt.textContent = `Respaldo Sótano · ${time}`;
+      }
+    }
+
+    async function fetchSotanoSheet(notify = false) {
+      const url = (scriptUrl || '').trim();
+      if (!url) {
+        loadSotanoUnits(SOTANO_FALLBACK_UNITS, false);
+        if (notify) showToast('Mostrando respaldo de 40 unidades del Sótano.');
+        return false;
+      }
+
+      const target = url.includes('?') ? `${url}&piso=Sotano` : `${url}?piso=Sotano`;
+      try {
+        const res = await fetch(target, { cache: 'no-store', redirect: 'follow' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const payload = await res.json();
+        const rows = Array.isArray(payload)
+          ? payload
+          : (payload.unidades || payload.data || payload.locales || payload.items || []);
+
+        const sotanoRows = Array.isArray(rows) ? rows.filter(isSotanoFloor) : [];
+        if (sotanoRows.length === 0) {
+          throw new Error('Sin filas válidas del Sótano');
+        }
+        loadSotanoUnits(sotanoRows, true);
+        if (notify) showToast('Sincronizado con el Sótano en Google Sheet.');
+        return true;
+      } catch (err) {
+        loadSotanoUnits(SOTANO_FALLBACK_UNITS, false);
+        if (notify) showToast('Respaldo activo del Sótano (revisa acceso público de Apps Script).');
+        return false;
+      }
+    }
+
+    function applyUnitVisuals() {
+      const q = currentQuery.trim().toLowerCase();
+      const activeUnit = unitMap.get(hoveredId || selectedId);
+      const groupedPeers = activeUnit
+        ? getGroupedUnitsForMarca(activeUnit.marca, activeUnit.estado)
+        : [];
+      const peerSet = new Set(groupedPeers.map(g => g.codigo));
+
+      unitList.forEach(u => {
+        const shape = document.querySelector(`#mapa-sotano #locales #${CSS.escape(u.codigo)}`);
+        if (!shape) return;
+
+        const isSelected = selectedId === u.codigo;
+        const isPeer = !isSelected && peerSet.has(u.codigo);
+        const isDisp = u.estado === 'Disponible';
+
+        const matchesFilter =
+          currentFilter === 'todos' ||
+          (currentFilter === 'Ocupado' && !isDisp) ||
+          (currentFilter === 'Disponible' && isDisp) ||
+          (currentFilter === 'Concesion' && u.codigo.startsWith('Concesión'));
+
+        const matchesSearch =
+          !q ||
+          u.codigo.toLowerCase().includes(q) ||
+          u.marca.toLowerCase().includes(q) ||
+          u.categoria.toLowerCase().includes(q);
+
+        const isVisible = currentFilter !== 'servicios' && matchesFilter && matchesSearch;
+
+        let fillColor = isDisp ? '#F59E0B' : '#10B981';
+        let strokeColor = isDisp ? '#D97706' : '#059669';
+        let strokeWidth = isDisp ? '1.8' : '1.6';
+        let fillOpacity = isDisp ? '0.34' : '0.28';
+
+        if (isSelected) {
+          fillColor = '#0284C7';
+          strokeColor = '#0369A1';
+          strokeWidth = '2.7';
+          fillOpacity = '0.46';
+        } else if (isPeer) {
+          fillColor = '#0D9488';
+          strokeColor = '#0F766E';
+          strokeWidth = '2.3';
+          fillOpacity = '0.38';
+        } else if (!isVisible) {
+          fillOpacity = '0.08';
+        }
+
+        shape.setAttribute('fill', fillColor);
+        shape.setAttribute('fill-opacity', fillOpacity);
+        shape.setAttribute('stroke', strokeColor);
+        shape.setAttribute('stroke-width', strokeWidth);
+        shape.setAttribute('stroke-opacity', isVisible || isSelected || isPeer ? '1' : '0.42');
+      });
+
+      document.querySelectorAll('#mapa-sotano #servicios_publicos > *').forEach(svc => {
+        svc.classList.remove('svc-selected', 'svc-highlight');
+        if (selectedId === svc.id) svc.classList.add('svc-selected');
+        if (currentFilter === 'servicios') svc.classList.add('svc-highlight');
+      });
+    }
+
+    function renderLabels() {
+      const layer = document.getElementById('capa-etiquetas-sotano');
+      const idLayer = document.getElementById('capa-ids-svg');
+      layer.innerHTML = '';
+      idLayer.innerHTML = '';
+      const ns = 'http://www.w3.org/2000/svg';
+
+      const putContextText = (x, y, txt, size, fill, rot = 0) => {
+        const el = document.createElementNS(ns, 'text');
+        el.setAttribute('x', x);
+        el.setAttribute('y', y);
+        el.setAttribute('font-size', size);
+        el.setAttribute('fill', fill);
+        el.setAttribute('class', 'context-label');
+        if (rot) el.setAttribute('transform', `rotate(${rot} ${x} ${y})`);
+        el.textContent = txt;
+        layer.appendChild(el);
+      };
+
+      putContextText(185, 375, 'AV. AMBALÁ', 15, '#64748B', -66);
+      putContextText(1810, 540, 'CALLE 60', 15, '#64748B', -83);
+      putContextText(830, 345, 'PARQUEADEROS NORTE', 14, '#94A3B8', 0);
+      putContextText(407, 422, 'MOTOS', 11, '#7C3AED', -90);
+      putContextText(1527, 312, 'BODEGA LOCAL ANCLA', 12, '#64748B', 0);
+      putContextText(1502, 612, 'BAÑO M', 8, '#9D174D', 0);
+      putContextText(1502, 656, 'BAÑO H', 8, '#1E40AF', 0);
+
+      unitList.forEach(u => {
+        const shape = document.querySelector(`#mapa-sotano #locales #${CSS.escape(u.codigo)}`);
+        if (!shape) return;
+        const bbox = shape.getBBox();
+        const cx = bbox.x + bbox.width / 2;
+        const cy = bbox.y + bbox.height / 2;
+
+        const shortCode = u.codigo.replace('Concesión ', '');
+        let fontSize = 8;
+        let rotate = 0;
+
+        if (u.codigo === 'P-27') fontSize = 12;
+        else if (['P-00', 'P-01', 'P-02', 'P-03', 'P-04', 'P-05', 'P-06'].includes(u.codigo)) fontSize = 10;
+        else if (['P-07', 'P-08'].includes(u.codigo)) fontSize = 10.5;
+        else if (['Concesión S4', 'Concesión S5'].includes(u.codigo)) fontSize = 3.8;
+        else if (u.codigo === 'P-30-D') { fontSize = 4.8; rotate = -90; }
+        else if (bbox.width < 27 && bbox.height < 18) fontSize = 5.8;
+        else if (bbox.width < 26) fontSize = 6.5;
+
+        const txt = document.createElementNS(ns, 'text');
+        txt.setAttribute('x', cx);
+        txt.setAttribute('y', cy);
+        txt.setAttribute('font-size', fontSize);
+        txt.setAttribute('fill', selectedId === u.codigo ? '#0369A1' : (u.estado === 'Disponible' ? '#92400E' : '#047857'));
+        txt.setAttribute('class', 'local-label');
+        if (rotate) txt.setAttribute('transform', `rotate(${rotate} ${cx} ${cy})`);
+        txt.textContent = shortCode;
+        layer.appendChild(txt);
+
+        // Exact SVG ID overlay when toggled
+        const idTag = document.createElementNS(ns, 'text');
+        idTag.setAttribute('x', cx);
+        idTag.setAttribute('y', bbox.y + 4.5);
+        idTag.setAttribute('font-size', Math.max(4.2, Math.min(6.8, fontSize * 0.72)));
+        idTag.setAttribute('fill', '#0F172A');
+        idTag.setAttribute('class', 'svg-id-pill');
+        idTag.textContent = u.codigo;
+        idLayer.appendChild(idTag);
+      });
+
+      idLayer.classList.toggle('hidden', !showSvgIds);
+    }
+
+    function updateKPIsAndDirectory() {
+      const total = unitList.length;
+      const ocupados = unitList.filter(u => u.estado === 'Ocupado');
+      const disponibles = unitList.filter(u => u.estado === 'Disponible');
+      const areaTotal = unitList.reduce((acc, u) => acc + Number(u.area || 0), 0);
+      const areaDisp = disponibles.reduce((acc, u) => acc + Number(u.area || 0), 0);
+      const areaOcup = areaTotal - areaDisp;
+      const pct = total > 0 ? ((ocupados.length / total) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('kpi-total').textContent = total;
+      document.getElementById('kpi-ocupados').textContent = ocupados.length;
+      document.getElementById('kpi-ocup-pct').textContent = `${pct}%`;
+      document.getElementById('kpi-bar').style.width = `${pct}%`;
+      document.getElementById('kpi-disponibles').textContent = disponibles.length;
+      document.getElementById('kpi-disp-m2').textContent = `${areaDisp.toFixed(2)} m²`;
+      document.getElementById('kpi-disp-list').textContent = disponibles.length
+        ? disponibles.map(d => d.codigo).join(', ')
+        : 'Sin espacios disponibles';
+      document.getElementById('kpi-area-total').textContent = `${areaTotal.toFixed(2)} m²`;
+      document.getElementById('kpi-area-sub').textContent = `${areaOcup.toFixed(2)} m² ocupados · ${areaDisp.toFixed(2)} m² disp.`;
+
+      document.getElementById('pill-cnt-todos').textContent = total;
+      document.getElementById('pill-cnt-ocup').textContent = ocupados.length;
+      document.getElementById('pill-cnt-disp').textContent = disponibles.length;
+
+      const q = currentQuery.trim().toLowerCase();
+      const filtered = unitList.filter(u => {
+        const okFilter =
+          currentFilter === 'todos' ||
+          currentFilter === 'servicios' ||
+          (currentFilter === 'Ocupado' && u.estado === 'Ocupado') ||
+          (currentFilter === 'Disponible' && u.estado === 'Disponible') ||
+          (currentFilter === 'Concesion' && u.codigo.startsWith('Concesión'));
+        const okSearch =
+          !q ||
+          u.codigo.toLowerCase().includes(q) ||
+          u.marca.toLowerCase().includes(q) ||
+          u.categoria.toLowerCase().includes(q);
+        return okFilter && okSearch;
+      });
+
+      document.getElementById('dir-count').textContent = `${filtered.length}/${total}`;
+      const listEl = document.getElementById('dir-list');
+      listEl.innerHTML = '';
+
+      filtered.forEach(u => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `dir-row ${selectedId === u.codigo ? 'selected' : ''}`;
+        btn.innerHTML = `
+          <span class="dir-left">
+            <span class="dir-code">${u.codigo}</span>
+            <span class="dir-marca">${u.marca}</span>
+          </span>
+          <span class="dir-dot ${u.estado === 'Disponible' ? 'disponible' : 'ocupado'}"></span>
+        `;
+        btn.addEventListener('click', () => selectItem(u.codigo, true));
+        listEl.appendChild(btn);
+      });
+    }
+
+    function renderAll() {
+      applyUnitVisuals();
+      renderLabels();
+      updateKPIsAndDirectory();
+    }
+
+    function selectItem(rawId, focusOnMap = false) {
+      const id = resolveSotanoId(rawId) || rawId;
+      selectedId = id;
+
+      const unit = unitMap.get(id);
+      const svc = SERVICIOS_SOTANO[id];
+
+      const unitPanel = document.getElementById('insp-unit-panel');
+      const svcPanel = document.getElementById('insp-svc-panel');
+      const badge = document.getElementById('insp-badge');
+
+      if (unit) {
+        unitPanel.classList.remove('hidden');
+        svcPanel.classList.add('hidden');
+
+        document.getElementById('insp-title').textContent = `${unit.codigo} · ${unit.tipo}`;
+        badge.textContent = unit.estado;
+        badge.className = `badge-estado ${unit.estado === 'Disponible' ? 'disponible' : 'ocupado'}`;
+
+        document.getElementById('insp-code').textContent = unit.codigo;
+        document.getElementById('insp-marca').textContent = unit.marca;
+        document.getElementById('insp-cat').textContent = `${unit.categoria} · Sótano`;
+        document.getElementById('insp-area').textContent = `${Number(unit.area).toFixed(2)} m²`;
+        document.getElementById('insp-tipo').textContent = unit.tipo;
+        document.getElementById('insp-note').textContent = unit.observacion || 'Planta Sótano';
+
+        // Multi-unit brand grouping (e.g., EL NUEVO DIA across P-04, P-05, P-06)
+        const peers = getGroupedUnitsForMarca(unit.marca, unit.estado);
+        const engBanner = document.getElementById('insp-englobado');
+        const engText = document.getElementById('insp-englobado-text');
+        const engChips = document.getElementById('insp-englobado-chips');
+
+        if (peers.length > 1) {
+          const sumArea = peers.reduce((s, p) => s + Number(p.area || 0), 0);
+          engBanner.classList.remove('hidden');
+          engText.textContent = `Englobado en Sótano: ${peers.length} locales · ${sumArea.toFixed(2)} m² totales`;
+          engChips.innerHTML = '';
+          peers.forEach(p => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'englobado-chip';
+            chip.textContent = `${p.codigo} (${Number(p.area).toFixed(2)} m²)`;
+            chip.addEventListener('click', () => selectItem(p.codigo, true));
+            engChips.appendChild(chip);
+          });
+        } else {
+          engBanner.classList.add('hidden');
+          engChips.innerHTML = '';
+        }
+
+        document.getElementById('edit-estado').value = unit.estado;
+        document.getElementById('edit-categoria').value = unit.categoria;
+        document.getElementById('edit-marca').value = unit.marca;
+      } else if (svc) {
+        unitPanel.classList.add('hidden');
+        svcPanel.classList.remove('hidden');
+
+        document.getElementById('insp-title').textContent = 'Servicio Público';
+        badge.textContent = 'Activo';
+        badge.className = 'badge-estado servicio';
+
+        document.getElementById('svc-id').textContent = id;
+        document.getElementById('svc-title').textContent = svc.titulo;
+        document.getElementById('svc-desc').textContent = svc.desc;
+      }
+
+      renderAll();
+      if (focusOnMap) focusSvgElement(id, 2.25);
+    }
+
+    // ================= CAMERA PAN & ZOOM =================
+    let scale = 1;
+    let tx = 0;
+    let ty = 0;
+    let isPanning = false;
+    let startX = 0;
+    let startY = 0;
+
+    const svgNode = document.getElementById('mapa-sotano');
+    const stageNode = document.getElementById('map-stage');
+    const tooltipNode = document.getElementById('tooltip-card');
+
+    function updateTransform() {
+      svgNode.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+      document.getElementById('zoom-readout').textContent = `${Math.round(scale * 100)}%`;
+    }
+
+    function focusSvgElement(id, targetScale = 2.25) {
+      const el = document.querySelector(`#mapa-sotano #${CSS.escape(id)}`);
+      if (!el) return;
+      const bbox = el.getBBox();
+      const rect = stageNode.getBoundingClientRect();
+
+      scale = targetScale;
+      const baseRatio = Math.min(rect.width / 1920, rect.height / 1080);
+      const offsetX = (rect.width - 1920 * baseRatio) / 2;
+      const offsetY = (rect.height - 1080 * baseRatio) / 2;
+
+      const cx = offsetX + (bbox.x + bbox.width / 2) * baseRatio;
+      const cy = offsetY + (bbox.y + bbox.height / 2) * baseRatio;
+
+      tx = rect.width / 2 - cx * scale;
+      ty = rect.height / 2 - cy * scale;
+      updateTransform();
+    }
+
+    function setActivePreset(activeId) {
+      ['preset-general', 'preset-isla', 'preset-norte'].forEach(id => {
+        document.getElementById(id).classList.toggle('active', id === activeId);
+      });
+    }
+
+    document.getElementById('preset-general').addEventListener('click', () => {
+      scale = 1; tx = 0; ty = 0;
+      updateTransform();
+      setActivePreset('preset-general');
+    });
+
+    document.getElementById('preset-isla').addEventListener('click', () => {
+      focusSvgElement('isla_perimetro', 2.35);
+      setActivePreset('preset-isla');
+    });
+
+    document.getElementById('preset-norte').addEventListener('click', () => {
+      focusSvgElement('P-04', 2.65);
+      setActivePreset('preset-norte');
+    });
+
+    document.getElementById('btn-zoom-in').addEventListener('click', () => {
+      scale = Math.min(scale * 1.25, 4.5);
+      updateTransform();
+    });
+
+    document.getElementById('btn-zoom-out').addEventListener('click', () => {
+      scale = Math.max(scale * 0.8, 0.75);
+      updateTransform();
+    });
+
+    document.getElementById('btn-zoom-reset').addEventListener('click', () => {
+      scale = 1; tx = 0; ty = 0;
+      updateTransform();
+      setActivePreset('preset-general');
+    });
+
+    stageNode.addEventListener('mousedown', e => {
+      if (e.button !== 0) return;
+      isPanning = true;
+      startX = e.clientX - tx;
+      startY = e.clientY - ty;
+      svgNode.classList.add('no-anim');
+      stageNode.classList.add('panning');
+    });
+
+    window.addEventListener('mousemove', e => {
+      if (!isPanning) return;
+      tx = e.clientX - startX;
+      ty = e.clientY - startY;
+      updateTransform();
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!isPanning) return;
+      isPanning = false;
+      svgNode.classList.remove('no-anim');
+      stageNode.classList.remove('panning');
+    });
+
+    stageNode.addEventListener('wheel', e => {
+      e.preventDefault();
+      const rect = stageNode.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const factor = e.deltaY < 0 ? 1.15 : 0.87;
+      const nextScale = Math.min(Math.max(scale * factor, 0.75), 4.5);
+      tx = mx - (mx - tx) * (nextScale / scale);
+      ty = my - (my - ty) * (nextScale / scale);
+      scale = nextScale;
+      updateTransform();
+    }, { passive: false });
+
+    // ================= INTERACTIONS & CONTROLS =================
+    function bindSvgInteractions() {
+      SOTANO_UNIT_IDS.forEach(id => {
+        const el = document.querySelector(`#mapa-sotano #locales #${CSS.escape(id)}`);
+        if (!el) return;
+
+        el.addEventListener('click', e => {
+          e.stopPropagation();
+          selectItem(id, false);
+        });
+
+        el.addEventListener('mouseenter', () => {
+          hoveredId = id;
+          applyUnitVisuals();
+        });
+
+        el.addEventListener('mousemove', e => {
+          const u = unitMap.get(id);
+          if (!u) return;
+          document.getElementById('tt-id').textContent = u.codigo;
+          document.getElementById('tt-name').textContent = u.marca;
+          document.getElementById('tt-detail').textContent = `${Number(u.area).toFixed(2)} m² · ${u.categoria} · Sótano`;
+          const st = document.getElementById('tt-status');
+          st.textContent = u.estado;
+          st.className = `tt-status ${u.estado === 'Disponible' ? 'disponible' : 'ocupado'}`;
+
+          const peers = getGroupedUnitsForMarca(u.marca, u.estado);
+          const grpEl = document.getElementById('tt-group');
+          if (peers.length > 1) {
+            const sumM2 = peers.reduce((s, p) => s + Number(p.area || 0), 0);
+            grpEl.textContent = `Englobado (${peers.length} locales · ${sumM2.toFixed(2)} m²): ${peers.map(p => p.codigo).join(', ')}`;
+            grpEl.classList.remove('hidden');
+          } else {
+            grpEl.classList.add('hidden');
+          }
+
+          tooltipNode.style.display = 'block';
+          tooltipNode.style.left = `${Math.min(e.clientX + 14, window.innerWidth - 285)}px`;
+          tooltipNode.style.top = `${Math.max(e.clientY - 12, 10)}px`;
+        });
+
+        el.addEventListener('mouseleave', () => {
+          hoveredId = null;
+          tooltipNode.style.display = 'none';
+          applyUnitVisuals();
+        });
+      });
+
+      Object.keys(SERVICIOS_SOTANO).forEach(svcId => {
+        const el = document.querySelector(`#mapa-sotano #servicios_publicos #${CSS.escape(svcId)}`);
+        if (!el) return;
+
+        el.addEventListener('click', e => {
+          e.stopPropagation();
+          selectItem(svcId, false);
+        });
+
+        el.addEventListener('mousemove', e => {
+          const s = SERVICIOS_SOTANO[svcId];
+          document.getElementById('tt-id').textContent = svcId;
+          document.getElementById('tt-name').textContent = s.titulo;
+          document.getElementById('tt-detail').textContent = 'Servicio Público · Sótano';
+          document.getElementById('tt-group').classList.add('hidden');
+          const st = document.getElementById('tt-status');
+          st.textContent = 'Servicio';
+          st.className = 'tt-status servicio';
+
+          tooltipNode.style.display = 'block';
+          tooltipNode.style.left = `${Math.min(e.clientX + 14, window.innerWidth - 285)}px`;
+          tooltipNode.style.top = `${Math.max(e.clientY - 12, 10)}px`;
+        });
+
+        el.addEventListener('mouseleave', () => {
+          tooltipNode.style.display = 'none';
+        });
+      });
+    }
+
+    document.getElementById('btn-save-edit').addEventListener('click', () => {
+      const current = unitMap.get(selectedId);
+      if (!current) return;
+
+      const estado = document.getElementById('edit-estado').value;
+      const categoria = document.getElementById('edit-categoria').value.trim() || 'Comercialización';
+      let marca = document.getElementById('edit-marca').value.trim();
+      if (!marca) marca = estado === 'Disponible' ? 'LOCAL DISPONIBLE' : 'MARCA ASIGNADA';
+
+      const nextUnit = {
+        ...current,
+        piso: 'Sótano',
+        estado,
+        categoria,
+        marca: marca.toUpperCase()
+      };
+
+      unitMap.set(selectedId, nextUnit);
+      unitList = SOTANO_UNIT_IDS.map(id => unitMap.get(id));
+      selectItem(selectedId, false);
+      showToast(`Guardado ${selectedId} en simulación (${estado}).`);
+    });
+
+    const searchInput = document.getElementById('search-input');
+    const searchClear = document.getElementById('search-clear');
+
+    searchInput.addEventListener('input', e => {
+      currentQuery = e.target.value;
+      searchClear.style.display = currentQuery ? 'flex' : 'none';
+      renderAll();
+    });
+
+    searchClear.addEventListener('click', () => {
+      currentQuery = '';
+      searchInput.value = '';
+      searchClear.style.display = 'none';
+      renderAll();
+    });
+
+    document.querySelectorAll('.pill-btn[data-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('.pill-btn[data-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderAll();
+      });
+    });
+
+    document.getElementById('btn-toggle-ids').addEventListener('click', e => {
+      showSvgIds = !showSvgIds;
+      e.currentTarget.classList.toggle('active', showSvgIds);
+      e.currentTarget.setAttribute('aria-pressed', String(showSvgIds));
+      renderLabels();
+      showToast(showSvgIds ? 'Mostrando IDs exactos del SVG.' : 'IDs SVG ocultos.');
+    });
+
+    document.getElementById('btn-sync').addEventListener('click', () => {
+      fetchSotanoSheet(true);
+    });
+
+    const modalEl = document.getElementById('modal-script');
+    document.getElementById('btn-open-script').addEventListener('click', () => {
+      document.getElementById('script-url-input').value = scriptUrl;
+      document.getElementById('modal-feedback').textContent = 'Listo para sincronizar Sótano';
+      modalEl.classList.add('open');
+    });
+
+    const closeModal = () => modalEl.classList.remove('open');
+    document.getElementById('btn-close-script').addEventListener('click', closeModal);
+    document.getElementById('btn-close-script-foot').addEventListener('click', closeModal);
+    modalEl.addEventListener('click', e => { if (e.target === modalEl) closeModal(); });
+
+    document.getElementById('btn-apply-url').addEventListener('click', async () => {
+      scriptUrl = document.getElementById('script-url-input').value.trim();
+      localStorage.setItem('la_estacion_sotano_gs_url', scriptUrl);
+      document.getElementById('modal-feedback').textContent = 'Consultando Google Apps Script...';
+      const ok = await fetchSotanoSheet(true);
+      document.getElementById('modal-feedback').textContent = ok
+        ? 'Sincronizado con el Sótano.'
+        : 'Usando respaldo de 40 unidades del Sótano.';
+    });
+
+    document.getElementById('btn-copy-gs').addEventListener('click', () => {
+      const area = document.getElementById('gs-code');
+      area.select();
+      document.execCommand('copy');
+      document.getElementById('modal-feedback').textContent = 'Código Code.gs copiado.';
+      showToast('Code.gs copiado al portapapeles.');
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      t.style.display = 'flex';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3200);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      bindSvgInteractions();
+      loadSotanoUnits(SOTANO_FALLBACK_UNITS, false);
+      fetchSotanoSheet(false);
+    });
+  </script>
+</body>
+</html>
