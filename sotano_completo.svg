@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <ns0:g id="estructura">
+    <g id="vias_acceso" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1">
+      <polygon id="av_ambala" points="10,60 410,60 125,680 10,680" />
+      <polygon id="calle_60" points="1740,60 1910,60 1910,1040 1630,1040" />
+    </g>
+    <g id="zona_parqueaderos">
+      <rect id="parqueo_norte_1" x="460" y="130" width="82" height="450" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+      <rect id="parqueo_norte_2" x="575" y="130" width="145" height="450" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+      <rect id="parqueo_norte_3" x="755" y="130" width="145" height="450" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+      <rect id="parqueo_norte_4" x="935" y="130" width="145" height="450" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+      <rect id="parqueo_norte_5" x="1115" y="130" width="145" height="450" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+      <rect id="parqueo_motos" x="372" y="260" width="70" height="325" rx="4" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1" stroke-dasharray="3 3" />
+      <rect id="parqueo_so_1" x="175" y="695" width="75" height="165" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+      <rect id="parqueo_so_2" x="285" y="695" width="135" height="165" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+      <rect id="parqueo_so_3" x="455" y="695" width="135" height="165" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+      <rect id="parqueo_so_4" x="625" y="695" width="55" height="165" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+      <rect id="parqueo_sur_perimetral" x="165" y="895" width="1410" height="42" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+      <rect id="parqueo_se_1" x="1175" y="695" width="75" height="165" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+      <rect id="parqueo_se_2" x="1285" y="695" width="72" height="165" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+      <rect id="parqueo_se_3" x="1390" y="695" width="225" height="165" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3" />
+    </g>
+    <g id="rampas_vehiculares">
+      </g>
+    <g id="zonas_tecnicas" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1">
+      <rect id="bodega_local_ancla" x="1405" y="215" width="245" height="195" rx="4" />
+      <rect id="subestacion_norte" x="1295" y="122" width="48" height="125" />
+      <rect id="cuarto_transferencias" x="1300" y="595" width="95" height="78" />
+    </g>
+    <g id="detalle_isla_central">
+      <rect id="jardin_norte" x="855" y="730" width="115" height="26" rx="4" fill="#DCFCE7" stroke="#22C55E" stroke-width="1" />
+      <rect id="jardin_sur" x="855" y="776" width="115" height="26" rx="4" fill="#DCFCE7" stroke="#22C55E" stroke-width="1" />
+      <path id="espejo_de_agua" d="M844,734 H854 V759 H971 V734 H981 V798 H971 V771 H854 V798 H844 Z" fill="#BAE6FD" stroke="#0284C7" stroke-width="1" />
+      <rect id="rampa_electrica_bajada" x="786.06" y="714.49" width="198.72" height="11.23" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.2" />
+      <rect id="rampa_electrica_subida" x="786.06" y="810.62" width="198.72" height="11.23" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2" />
+      <rect id="escalera_fija_isla" x="698" y="756" width="22" height="34" fill="#E2E8F0" stroke="#64748B" stroke-width="1" />
+      <circle id="cajeros_pago_isla" cx="1054" cy="766" r="9" fill="#F1F5F9" stroke="#64748B" stroke-width="1" />
+      <rect id="ascensor_panoramico" x="1114" y="755" width="22" height="22" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2" />
+    </g>
+    <ns0:path d="M243.32,589.78c-16.38,2.19-27.96,9.26-34.74,21.22L56.09,884.41c-3.91,10.86-3.96,21.6,0,32.21,3.66,8.74,9.48,16.04,16.99,22.2,7.99,5.13,18.01,8.05,29.12,7.77h1485.99c20.58-4.75,34.75-15.7,40.23-35.05l57.19-284.53c.92-20.03-6.88-32.66-24.76-36.79h-269.53v-68.81h6.82v-107.18h252.51c1.28,5.61,3.98,9.34,9.03,9.98h27.09V121.62H453.49l-102.69,221.81v245.05l-107.48,1.29Z" fill="none" stroke="#000" stroke-miterlimit="10" stroke-width="1.2" />
+    <ns0:rect x="694.22" y="677.67" width="445.21" height="148.27" fill="none" stroke="#000" stroke-miterlimit="10" stroke-width="1.2" />
+  </ns0:g>
+  <g id="servicios_publicos">
+    <ns0:rect id="Baño_hombres" x="1477.64" y="633.85" width="49.79" height="43.53" fill="#DBEAFE" stroke="#2563EB" stroke-miterlimit="10" stroke-width="1.4" />
+    <ns0:rect id="Baño_mujeres" x="1477.64" y="590.32" width="49.79" height="43.53" fill="#FCE7F3" stroke="#DB2777" stroke-miterlimit="10" stroke-width="1.4" />
+    <ns0:rect id="Ascensor_carga" x="1404.17" y="596.7" width="16.34" height="31.4" fill="#E0F2FE" stroke="#0284C7" stroke-miterlimit="10" stroke-width="1.2" />
+    <ns0:rect id="Ascensor_60" x="1366.26" y="771.34" width="19.4" height="41.49" fill="#E0F2FE" stroke="#0284C7" stroke-miterlimit="10" stroke-width="1.2" />
+    <ns0:rect id="Ascensor_ambala" x="353.57" y="773.34" width="19.83" height="41.7" fill="#E0F2FE" stroke="#0284C7" stroke-miterlimit="10" stroke-width="1.2" />
+  </g>
+  <ns0:g id="locales">
+    <ns0:rect id="P-00" x="1344.43" y="121.62" width="43.67" height="61.23" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-01" x="1388.1" y="121.62" width="42.73" height="61.23" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-02" x="1430.83" y="121.62" width="42.73" height="61.23" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-03" x="1473.55" y="121.62" width="43.74" height="61.23" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-04" x="1517.29" y="121.62" width="43.74" height="61.23" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-05" x="1561.03" y="121.62" width="43.74" height="61.23" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-06" x="1604.77" y="121.62" width="42.82" height="61.23" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-07" x="779.73" y="729.93" width="62.24" height="39.13" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-08" x="779.73" y="769.06" width="62.24" height="37.42" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-09" x="694.5" y="801.93" width="33.54" height="25.01" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-10" x="694.22" y="722.22" width="33.66" height="28.8" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-11" x="694.22" y="677.67" width="33.66" height="44.56" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="Concesión S2" x="528.55" y="514.89" width="26.53" height="31.83" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="Concesión S4" x="711.67" y="761.56" width="7.53" height="7.82" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="Concesión S5" x="711.67" y="769.37" width="7.53" height="7.82" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:path id="P-27" d="M245.88,589.85h28.21v87.92h-102.74l36.03-64.53c7.46-14.37,22.31-23.39,38.5-23.39Z" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-12" x="751.3" y="677.67" width="25.87" height="14.82" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-13" x="777.17" y="677.67" width="25.87" height="14.82" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-14" x="803.04" y="677.67" width="25.87" height="14.82" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-15" x="828.91" y="677.67" width="25.87" height="14.82" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-16" x="854.79" y="677.67" width="25.87" height="14.82" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-17" x="880.66" y="677.67" width="25.87" height="14.82" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-18" x="906.53" y="677.67" width="25.87" height="14.82" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-19" x="932.4" y="677.67" width="25.87" height="14.82" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-20" x="958.28" y="677.67" width="25.87" height="14.82" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-21" x="984.15" y="677.67" width="25.87" height="14.82" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-22" x="1010.02" y="677.67" width="25.87" height="14.82" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-23" x="1035.89" y="677.67" width="25.87" height="14.82" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-24" x="1061.77" y="677.67" width="25.87" height="14.82" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-28" x="1087.64" y="677.67" width="25.87" height="14.82" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-29" x="1113.51" y="677.67" width="25.87" height="38.23" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-25-A" x="984.79" y="710.87" width="24.26" height="24.26" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-25-B" x="984.79" y="735.13" width="24.26" height="22.89" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-25-C" x="984.79" y="758.02" width="24.26" height="22.64" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-26-A" x="984.79" y="780.66" width="24.26" height="22.64" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-26-B" x="984.79" y="803.3" width="24.26" height="22.64" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-30-A" x="1029.47" y="804.51" width="29.28" height="21.43" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-30-B" x="1058.74" y="804.51" width="29.28" height="21.43" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-30-C" x="1110.15" y="779.81" width="29.28" height="46.13" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+    <ns0:rect id="P-30-D" x="1095.09" y="808" width="10.21" height="17.94" fill="none" stroke="#e30613" stroke-miterlimit="10" stroke-width="1" />
+  </ns0:g>
+</ns0:svg>
